@@ -12,7 +12,7 @@ struct SheetOptions: CommandOptions, Equatable {
     static let defaultColumns = 6
 
     static let rules = [
-        OptionRule("-o", value: "<out.png>", help: "The PNG written, as an absolute path."),
+        OptionRule("-o", value: "<out.png>", help: "The PNG written."),
         OptionRule.fps,
         OptionRule.from,
         OptionRule.to,
@@ -33,7 +33,7 @@ struct SheetOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.source = try arguments.requiredPositional(at: 0)
+        self.source = try arguments.requiredReference(at: 0)
         self.fps = try arguments.positiveNumber(of: "--fps")
         self.output = try arguments.requiredPath(of: "-o")
         self.range = try arguments.frameRange()

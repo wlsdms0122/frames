@@ -76,7 +76,8 @@ struct CommandHelpTests {
             rules: ExtractOptions.rules,
             positionals: ["/abs/in.mov", "/abs/out"],
             values: [:],
-            flags: []
+            flags: [],
+            directory: WorkingDirectory("/work")
         )
         let transcode = ScannedArguments(
             command: "transcode",
@@ -84,7 +85,8 @@ struct CommandHelpTests {
             rules: TranscodeOptions.rules,
             positionals: ["/abs/in.mov"],
             values: ["-o": "/abs/out.mp4"],
-            flags: []
+            flags: [],
+            directory: WorkingDirectory("/work")
         )
 
         // When
@@ -95,7 +97,8 @@ struct CommandHelpTests {
             rules: ExtractOptions.rules,
             positionals: ["/abs/in.mov", "/abs/out"],
             values: ["--from": "0.5"],
-            flags: []
+            flags: [],
+            directory: WorkingDirectory("/work")
         )).range
         let quality = try TranscodeOptions(transcode).request.quality
 

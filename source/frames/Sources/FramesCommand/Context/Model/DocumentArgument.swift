@@ -8,7 +8,7 @@
 import Frames
 
 // How a document argument names its document: an absolute path, a pack template as `<pack>/<name>`, or `-` for
-// standard input. Paths are absolute, so any other spelling names nothing.
+// standard input. Any other spelling names nothing.
 enum DocumentArgument: Equatable, Sendable {
     case path(String)
     case template(pack: String, name: String)

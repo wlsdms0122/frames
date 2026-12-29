@@ -98,6 +98,19 @@ struct FrameCommandTests {
         #expect(try sut.standardOutput == files.map(line).joined())
     }
 
+    @Test("relative paths read and write in the directory frames runs in, and what is printed names absolute ones")
+    func takesRelativePaths() async throws {
+        // Given
+        _ = try await movie(named: "clip.mov")
+
+        // When
+        let code = sut.run(["sheet", "clip.mov", "-o", "./sheet.png"])
+
+        // Then
+        #expect(code == 0)
+        #expect(sut.standardOutput.hasPrefix(sut.directory.file("sheet.png") + "  "))
+    }
+
     @Test("extract of a range past the video's end stops before the directory is made")
     func stopsExtractPastEnd() async throws {
         // Given

@@ -16,7 +16,7 @@ struct TranscodeOptions: CommandOptions, Equatable {
         OptionRule(
             "-o",
             value: "<out>",
-            help: "The file written, as an absolute path. Its extension picks the format: .jpg, .heic or .png "
+            help: "The file written. Its extension picks the format: .jpg, .heic or .png "
                 + "for a still, .m4a for audio, and .mp4, .mov or .m4v for a video, or .m4a for its sound."
         ),
         OptionRule(
@@ -50,7 +50,7 @@ struct TranscodeOptions: CommandOptions, Equatable {
                 + ". Default: the source's, or srgb when it is outside these."
         )
     ]
-    static let positionals = [PositionalRule("<in>", help: "The image, PDF, audio or video file, as an absolute path.")]
+    static let positionals = [PositionalRule("<in>", help: "The image, PDF, audio or video file.")]
 
     let request: TranscodeRequest
 

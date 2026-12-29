@@ -6,7 +6,7 @@ How an edit is made with frames, how to write a guide, a how-to and a tool, and 
 
 An edit is made the way it is made in any NLE: look at the material, cut it, check it, and go round until it holds ([FRAMES-25](../spec/FRAMES-25/SPEC.md)). frames keeps no state between commands, so the document is the project and every command reads it again.
 
-Run `frames` without arguments for the list of commands. Every path given to frames is absolute.
+Run `frames` without arguments for the list of commands. A path on the command line is absolute or relative to the directory frames runs in, and a path in a document is absolute.
 
 ### 1. Look at the material
 

@@ -21,24 +21,22 @@ struct CommandArgumentTests {
     }
 
     // MARK: - Test
-    @Test("a missing, relative, mistyped or conflicting argument stops with its reason", arguments: [
+    @Test("a missing, mistyped or conflicting argument stops with its reason", arguments: [
         (["still", "/abs/doc.json", "-o", "/abs/still.png"], "still: missing --at <t>[,<t>...]"),
         (
             ["still", "/abs/doc.json", "--at", "0.5,x", "-o", "/abs/still.png"],
             #"still: --at "0.5,x" is not seconds separated by commas"#
         ),
-        (["still", "/abs/doc.json", "--at", "0.5", "-o", "still.png"], #"still: -o "still.png" is not an absolute path, and paths are absolute"#),
         (["sheet", "/abs/doc.json"], "sheet: missing -o <out.png>"),
         (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--cols", "two"], #"sheet: --cols "two" is not a whole number"#),
         (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--step", "inf"], #"sheet: --step "inf" is not a number of seconds"#),
         (["extract", "/abs/clip.mov"], "extract: missing <outdir | ->"),
-        (["extract", "/abs/clip.mov", "frames"], #"extract: <outdir | -> "frames" is not an absolute path, and paths are absolute"#),
         (
             ["extract", "/abs/clip.mov", "-", "--json"],
             "extract: --json names the files of a directory, and with - standard output holds the stream, whose pictures carry their own time and scale"
         ),
+        (["probe", ""], #"probe: <media> "" is not a path"#),
         (["probe"], "probe: missing <media>"),
-        (["probe", "clip.mov"], #"probe: <media> "clip.mov" is not an absolute path, and paths are absolute"#),
         (["probe", "/abs/deck.pdf", "--page", "0"], #"probe: --page "0" is not a whole number from 1"#),
         (["probe", "/abs/clip.mov", "--frames"], "probe: --frames goes with --json, since the list of frame times is for programs"),
         (

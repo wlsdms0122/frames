@@ -17,7 +17,7 @@ package struct CommandShell: Sendable {
 
     private let environment: CommandEnvironment
     private let output: CommandOutput
-    private let parser = CommandLineParser()
+    private let parser: CommandLineParser
     private let factory = RoleFactory()
     private let usage = CommandUsage()
 
@@ -28,6 +28,7 @@ package struct CommandShell: Sendable {
     ) {
         self.environment = environment
         self.output = output
+        self.parser = CommandLineParser(directory: environment.directory)
     }
 
     // MARK: - Public
@@ -107,7 +108,8 @@ package struct CommandShell: Sendable {
         let scanner = ArgumentScanner(
             command: command.name,
             rules: Selected.Options.rules,
-            positionals: Selected.Options.positionals
+            positionals: Selected.Options.positionals,
+            directory: environment.directory
         )
 
         try command.run(Selected.Options(scanner.scan(arguments)), in: context)

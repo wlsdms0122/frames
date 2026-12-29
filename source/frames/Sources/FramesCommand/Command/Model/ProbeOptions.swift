@@ -24,8 +24,7 @@ struct ProbeOptions: CommandOptions, Equatable {
     static let positionals = [
         PositionalRule(
             "<media>",
-            help: "An image, video, audio or PDF file, or a directory of frames as an image sequence, as an absolute "
-                + "path."
+            help: "An image, video, audio or PDF file, or a directory of frames as an image sequence."
         )
     ]
 

@@ -12,7 +12,7 @@ struct OptionRule: Equatable, Sendable {
     static let arguments = OptionRule(
         "--args",
         value: "<args.json>",
-        help: "The arguments of a template, a JSON file as an absolute path."
+        help: "The arguments of a template, a JSON file."
     )
     static let json = OptionRule("--json", help: "Prints the machine output, one JSON object.")
     static let page = OptionRule(
