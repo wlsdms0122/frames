@@ -87,7 +87,7 @@ package final class AVFoundationEncoder: Encoder, Sendable {
     }
 
     // The 8-bit premultiplied colour c of alpha a is written straight as c × 255 / a rounded to the nearest, halves up,
-    // and 0 where a is 0, the bytes ImageIO writes to the PNG of the same picture (FRAMES-23 The picture stream).
+    // and 0 where a is 0, the bytes ImageIO writes to the PNG of the same picture (FRAMES-32 The picture stream).
     package func analysisPixels(
         of frame: Bitmap,
         in output: ColorConversion

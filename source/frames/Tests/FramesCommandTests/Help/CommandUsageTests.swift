@@ -23,7 +23,7 @@ struct CommandUsageTests {
 
         // Then
         #expect(text == """
-            frames [--theme <pack/name | /abs/theme.json>] [--decoder <name>] [--renderer <name>] [--mixer <name>] \
+            frames [--theme <pack/name | theme.json>] [--decoder <name>] [--renderer <name>] [--mixer <name>] \
             [--encoder <name>] [--shaper <name>] [--memory <size>] <command> ...
 
             render    <document.json> -o <out.mov | out.mp4 | out.png> [--at <t>] [--deliver <out.mp4>] [--args <args.json>] [--report <report.json>] [--progress text|json|none]
@@ -34,8 +34,8 @@ struct CommandUsageTests {
             locate    <document.json> --at <t> --point <x,y> [--args <args.json>]
             probe     <media> [--page <n>] [--frames] [--fps <rate>] [--json]
             loudness  <media | document.json> [--from <t>] [--to <t>] [--args <args.json>] [--json]
-            extract   <video | image sequence | image | pdf | document.json> <outdir | -> [--fps <rate>] [--page <n>] [--from <t>] [--to <t>] [--step 1|frame] [--color-space <name>] [--json]
-            sheet     <video | image sequence | document.json> -o <out.png> [--fps <rate>] [--from <t>] [--to <t>] [--step 1] [--cols 6]
+            extract   <video | image sequence | image | pdf | document.json> -o <outdir | -> [--fps <rate>] [--page <n>] [--from <t>] [--to <t>] [--step 1|frame] [--color-space <name>] [--json]
+            sheet     <video | image sequence | document.json> -o <out.png> [--fps <rate>] [--from <t>] [--to <t>] [--step 1|frame] [--cols 6] [--crop <x,y,w,h>] [--max 480]
             transcode <in> [--page <n>] -o <out> [--quality high|medium|low] [--max <px> | --scale <s>] [--codec h264|hevc] [--color-space <name>]
             presets   [<kind>] [<name>]
             packs     [<pack>]

@@ -13,7 +13,7 @@ struct StillOptions: CommandOptions, Equatable {
             value: "<t>[,<t>...]",
             help: "The sequence times, separated by commas, each in [0, duration). Their frames go left to right."
         ),
-        OptionRule("-o", value: "<out.png>", help: "The PNG written, as an absolute path."),
+        OptionRule("-o", value: "<out.png>", help: "The PNG written."),
         OptionRule.arguments
     ]
     static let positionals = [PositionalRule.document]
@@ -25,7 +25,7 @@ struct StillOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.document = try arguments.requiredPositional(at: 0)
+        self.document = try arguments.requiredReference(at: 0)
         self.times = try arguments.requiredTimes(of: "--at")
         self.output = try arguments.requiredPath(of: "-o")
         self.arguments = try arguments.path(of: "--args")

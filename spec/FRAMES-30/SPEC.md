@@ -14,7 +14,7 @@ A render that shows many videos at once holds memory in two places: frames's pro
 
 ### The option
 
-`--memory <size>` is a global option ([FRAMES-23](../FRAMES-23/SPEC.md#rules)), written before the command word as the role options are, so a pack's tool is given it with the others ([FRAMES-25](../FRAMES-25/SPEC.md#tools)). It sets the limit of every run that command makes.
+`--memory <size>` is a global option ([FRAMES-32](../FRAMES-32/SPEC.md#rules)), written before the command word as the role options are, so a pack's tool is given it with the others ([FRAMES-25](../FRAMES-25/SPEC.md#tools)). It sets the limit of every run that command makes.
 
 ```
 size   = number unit
@@ -61,7 +61,7 @@ A run gives the same frames at every limit at or above its floor. A reader close
 
 ### Report
 
-The run report's `memory` gives the limit and what the budget counted ([FRAMES-23](../FRAMES-23/SPEC.md#runs)):
+The run report's `memory` gives the limit and what the budget counted ([FRAMES-32](../FRAMES-32/SPEC.md#runs)):
 
 | Field | Value |
 | --- | --- |
@@ -74,7 +74,7 @@ A holder's `floor` and `peak` are bytes, its `peak` the most the budget counted 
 
 ## Interactions
 
-The decoder's readers, their cost, turns and reading ahead are [FRAMES-21](../FRAMES-21/SPEC.md#rules), which takes its room for readers and frames read ahead from this budget. The global options and the run report are [FRAMES-23](../FRAMES-23/SPEC.md). The mix plan is [FRAMES-20](../FRAMES-20/SPEC.md#the-mix-plan). Stages and what a run reports are [FRAMES-23](../FRAMES-23/SPEC.md#runs).
+The decoder's readers, their cost, turns and reading ahead are [FRAMES-21](../FRAMES-21/SPEC.md#rules), which takes its room for readers and frames read ahead from this budget. The global options and the run report are [FRAMES-32](../FRAMES-32/SPEC.md). The mix plan is [FRAMES-20](../FRAMES-20/SPEC.md#the-mix-plan). Stages and what a run reports are [FRAMES-32](../FRAMES-32/SPEC.md#runs).
 
 ## Alternatives considered
 

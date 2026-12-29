@@ -24,7 +24,7 @@ struct LoudnessOptions: CommandOptions, Equatable {
     static let positionals = [
         PositionalRule(
             "<media | document.json>",
-            help: "A medium as an absolute path, or a document: a .json file, a pack template <pack>/<name>, "
+            help: "A medium, or a document: a .json file, a pack template <pack>/<name>, "
                 + "or - for standard input."
         )
     ]
@@ -37,7 +37,7 @@ struct LoudnessOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.source = try arguments.requiredPositional(at: 0)
+        self.source = try arguments.requiredReference(at: 0)
         self.from = try arguments.time(of: "--from")
         self.to = try arguments.time(of: "--to")
         self.arguments = try arguments.path(of: "--args")

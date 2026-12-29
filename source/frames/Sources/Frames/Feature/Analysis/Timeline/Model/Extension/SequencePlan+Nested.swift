@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// The plan of the sequence nested at a place, which `timeline --nested` reports (FRAMES-23), as it is planned there. A
+// The plan of the sequence nested at a place, which `timeline --nested` reports (FRAMES-32), as it is planned there. A
 // nested plan's places continue the place of the clip that holds it, so a deeper place is looked for inside the nested
 // plan whose place it continues.
 extension SequencePlan {

@@ -8,7 +8,7 @@
 import CoreGraphics
 import Foundation
 
-// A picture of frames' picture stream (FRAMES-23 The picture stream): the media time of its frame, the run's pixels
+// A picture of frames' picture stream (FRAMES-32 The picture stream): the media time of its frame, the run's pixels
 // per media pixel, and its pixels, rows from the top, each pixel red, green, blue and alpha at 8 bits in sRGB with
 // straight alpha, as the PNG of the frame holds them.
 public struct StreamPicture: Sendable {

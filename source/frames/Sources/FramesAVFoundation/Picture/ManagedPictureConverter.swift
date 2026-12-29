@@ -11,7 +11,7 @@ import Frames
 
 // Renders a decoded image tagged with the colour space its file gives by Core Image's colour management into a colour
 // space's image space as half floats, and takes them to working values by that space's formulas: the platform reading
-// of a picture no fixed formula converts (FRAMES-23 `transcode`). RGBA with premultiplied alpha, rows top first, at
+// of a picture no fixed formula converts (FRAMES-32 `transcode`). RGBA with premultiplied alpha, rows top first, at
 // depth `halfFloat`.
 struct ManagedPictureConverter: Sendable {
     // MARK: - Property

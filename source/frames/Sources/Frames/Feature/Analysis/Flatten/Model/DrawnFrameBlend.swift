@@ -6,7 +6,7 @@
 //
 
 // The second frame of the mixed picture a picture of a media file draws, as `evaluate` and `locate` give it under
-// `frameBlend` (FRAMES-23): the pinned file frame i + 1 is read from, an image sequence's frame file for one and the
+// `frameBlend` (FRAMES-32): the pinned file frame i + 1 is read from, an image sequence's frame file for one and the
 // video's own file for a video, its pinned media time, and its weight in the mix (FRAMES-31 The picture).
 package struct DrawnFrameBlend: Equatable, Sendable {
     // MARK: - Property

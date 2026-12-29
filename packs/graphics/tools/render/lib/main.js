@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { sampleTimes } from "../page/common/sampling.js";
 import { CACHE, partialDirectory, sequenceDirectory, used } from "./cache.js";
@@ -54,11 +54,11 @@ that takes "font" is given the theme's font where args give none. A request for 
 The theme, the faces of the pack fonts its font is set in, which the page loads, and the clip's range are asked of the
 frames in FRAMES_EXECUTABLE, with the global options written before the tool's name and --args.
 
-  <document.json | ->  The document, as an absolute path, or - for standard input.
+  <document.json | ->  The document, or - for standard input.
   --cache <dir>        Where drawn sequences are kept and found again. Default: ~/Library/Caches/frames-graphics
   --chrome <path>      The Chrome executable that draws. Default: ${CHROME}
   --pages <n>          The pages that draw one request at once, each over its own run of frames. Default: ${PAGES}
-  --args <args.json>   The arguments of a template document, as an absolute path, which frames reads its theme and
+  --args <args.json>   The arguments of a template document, which frames reads its theme and
                        its clips' ranges with.
   --help               Prints this help.`;
 
@@ -78,8 +78,8 @@ function parse(argv) {
         if (!/^[1-9][0-9]*$/.test(value)) throw new Stop(`--pages: expected a whole number above 0, found ${quoted(value)}`);
         options.pages = Number(value);
       } else {
-        if (!value.startsWith("/")) throw new Stop(`${argument} ${quoted(value)} is not an absolute path, and paths are absolute`);
-        options[argument.slice(2)] = value;
+        if (value === "") throw new Stop(`${argument} "" is not a path`);
+        options[argument.slice(2)] = resolve(value);
       }
     } else if (argument.startsWith("--")) {
       throw new Stop(`unknown option ${argument}`);
@@ -89,10 +89,9 @@ function parse(argv) {
       options.document = argument;
     }
   }
-  if (options.document === null) throw new Stop("a document is needed, as an absolute path or -");
-  if (options.document !== "-" && !options.document.startsWith("/")) {
-    throw new Stop(`<document.json> ${quoted(options.document)} is not an absolute path, and paths are absolute`);
-  }
+  if (options.document === null) throw new Stop("a document is needed, as a path or -");
+  if (options.document === "") throw new Stop('<document.json> "" is not a path');
+  if (options.document !== "-") options.document = resolve(options.document);
   return options;
 }
 

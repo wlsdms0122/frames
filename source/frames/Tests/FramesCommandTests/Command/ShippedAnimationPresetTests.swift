@@ -155,6 +155,7 @@ struct ShippedAnimationPresetTests {
             variables: ["FRAMES_HOME": directory.file("home"), "PATH": "/usr/bin:/bin"],
             executable: URL(fileURLWithPath: directory.file("frames")),
             shippedPacks: shipped,
+            directory: "/work",
             standardInput: { Data() }
         )
 

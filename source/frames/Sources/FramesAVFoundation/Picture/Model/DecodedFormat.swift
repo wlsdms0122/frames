@@ -24,7 +24,7 @@ enum DecodedFormat: Equatable, Sendable {
         }
     }
 
-    // As FRAMES-23 Runs names a pixel format.
+    // As FRAMES-32 Runs names a pixel format.
     var name: String {
         switch self {
         case let .yCbCr(layout):

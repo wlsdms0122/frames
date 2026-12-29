@@ -173,14 +173,14 @@ class CounterTests(unittest.TestCase):
         with mock.patch.object(sys, "argv", ["counter", "-"]), mock.patch.object(sys, "stdin", io.StringIO(json.dumps(document(request)))), \
                 contextlib.redirect_stdout(output):
             code = sut.main()
-        with mock.patch.object(sys, "argv", ["counter", "edit.json"]), contextlib.redirect_stderr(errors):
+        with mock.patch.object(sys, "argv", ["counter", ""]), contextlib.redirect_stderr(errors):
             refused = sut.main()
 
         # Then
         self.assertEqual(code, 0)
         self.assertEqual(media_of(json.loads(output.getvalue()))["kind"], "sequence")
         self.assertEqual(refused, 1)
-        self.assertEqual(errors.getvalue(), 'text/counter: <document.json> "edit.json" is not an absolute path, and paths are absolute\n')
+        self.assertEqual(errors.getvalue(), 'text/counter: <document.json> "" is not a path\n')
 
 
 if __name__ == "__main__":

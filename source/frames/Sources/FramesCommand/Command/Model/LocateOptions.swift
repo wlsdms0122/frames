@@ -23,7 +23,7 @@ struct LocateOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.document = try arguments.requiredPositional(at: 0)
+        self.document = try arguments.requiredReference(at: 0)
         self.time = try arguments.requiredTime(of: "--at")
         self.point = try arguments.requiredPoint(of: "--point")
         self.arguments = try arguments.path(of: "--args")

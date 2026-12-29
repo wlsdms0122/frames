@@ -10,6 +10,12 @@ import Frames
 struct ExtractOptions: CommandOptions, Equatable {
     // MARK: - Property
     static let rules = [
+        OptionRule(
+            "-o",
+            value: "<outdir | ->",
+            help: "The directory the PNG files go in, made when it is missing, or - for a stream of PAM images on "
+                + "standard output, each with its frame's time and scale in its header."
+        ),
         OptionRule.fps,
         OptionRule.page,
         OptionRule.from,
@@ -31,13 +37,8 @@ struct ExtractOptions: CommandOptions, Equatable {
     static let positionals = [
         PositionalRule(
             "<video | image sequence | image | pdf | document.json>",
-            help: "A medium with a picture as an absolute path, an image sequence as the absolute path of its "
-                + "directory, or a document: a .json file, a pack template <pack>/<name>, or - for standard input."
-        ),
-        PositionalRule(
-            "<outdir | ->",
-            help: "The directory the PNG files go in, as an absolute path, made when it is missing, or - for a "
-                + "stream of PAM images on standard output, each with its frame's time and scale in its header."
+            help: "A medium with a picture, an image sequence named by its directory, or a document: a .json file, "
+                + "a pack template <pack>/<name>, or - for standard input."
         )
     ]
 
@@ -45,23 +46,17 @@ struct ExtractOptions: CommandOptions, Equatable {
     let fps: Double?
     let page: Int?
     let output: ExtractOutput
-    let range: ExtractRange
+    let range: FrameSelection
     let colorSpace: ColorSpace?
     let isMachineOutput: Bool
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.source = try arguments.requiredPositional(at: 0)
+        self.source = try arguments.requiredReference(at: 0)
         self.fps = try arguments.positiveNumber(of: "--fps")
         self.page = try arguments.page(of: "--page")
-        self.output = try arguments.requiredPositional(at: 1) == "-" ? .stream : .directory(
-            try arguments.requiredPositionalPath(at: 1)
-        )
-        self.range = ExtractRange(
-            from: try arguments.time(of: "--from"),
-            to: try arguments.time(of: "--to"),
-            step: try Self.step(of: arguments)
-        )
+        self.output = try arguments.requiredValue(of: "-o") == "-" ? .stream : .directory(try arguments.requiredPath(of: "-o"))
+        self.range = try arguments.frameSelection()
         self.colorSpace = try arguments.choice(of: "--color-space")
         self.isMachineOutput = arguments.isSet("--json")
         guard output != .stream || !isMachineOutput else {
@@ -71,19 +66,4 @@ struct ExtractOptions: CommandOptions, Equatable {
 
     // MARK: - Public
     // MARK: - Private
-    // A number of seconds, or the word `frame`.
-    private static func step(of arguments: ScannedArguments) throws -> ExtractStep? {
-        guard let value = arguments.value(of: "--step") else { return nil }
-        guard value != "frame" else { return .frame }
-        guard let seconds = Double(value), seconds.isFinite else {
-            throw CommandError.invalidValue(
-                command: arguments.command,
-                option: "--step",
-                value: value,
-                expected: "a number of seconds or frame"
-            )
-        }
-
-        return .seconds(seconds)
-    }
 }

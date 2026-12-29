@@ -67,7 +67,7 @@ struct YCbCrLayout: Equatable, Sendable {
         }
     }
 
-    // As FRAMES-23 Runs names a pixel format.
+    // As FRAMES-32 Runs names a pixel format.
     var name: String {
         "\(bitDepth)-bit integer Y'CbCr \(sampling.name)"
     }

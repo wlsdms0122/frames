@@ -39,7 +39,7 @@ Either takes "aspectRatio": [w, h], which grows the padded rectangle to that rat
 A request inside a compound clip written as a sequence object is searched on the nested sequence's own clock. A
 request among a template instance's arguments stops. A request for any other tool is left as written.
 
-  <document.json | ->           The document, as an absolute path, or - for standard input.
+  <document.json | ->           The document, or - for standard input.
   --languages <tag>[,<tag>...]  The recognition languages passed to `frames ocr/recognize --languages`. Default:
                                 detected.
   --report <report.json>        Writes each request filled with the media, frame and lines it matched, as an

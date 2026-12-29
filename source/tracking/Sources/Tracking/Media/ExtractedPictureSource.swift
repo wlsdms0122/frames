@@ -7,8 +7,8 @@
 
 import ToolSupport
 
-// The analysis pictures of a medium's frames, read from the picture stream frames' `extract - --step frame` writes
-// (FRAMES-23 The picture stream), so no picture is written to disk. A walk forwards is one stream from its first
+// The analysis pictures of a medium's frames, read from the picture stream frames' `extract -o - --step frame` writes
+// (FRAMES-32 The picture stream), so no picture is written to disk. A walk forwards is one stream from its first
 // frame to its last, read a few pictures ahead of the tracker and closed where the tracker stops. The stream runs
 // forward only, so a walk backwards reads ranges, each a stream of its own read whole and given in reverse.
 struct ExtractedPictureSource: PictureSource, Sendable {
@@ -71,7 +71,7 @@ struct ExtractedPictureSource: PictureSource, Sendable {
     private func stream(_ frames: ClosedRange<Int>) throws -> FramePictureStream {
         let writer = JSONWriter()
         let from = frames.lowerBound == 0 ? 0 : (frameTimes[frames.lowerBound - 1] + frameTimes[frames.lowerBound]) / 2
-        var arguments = [media.path, "-"] + media.rateOptions + ["--step", "frame", "--from", writer.number(from)]
+        var arguments = [media.path, "-o", "-"] + media.rateOptions + ["--step", "frame", "--from", writer.number(from)]
         if frames.upperBound + 1 < frameTimes.count {
             let to = (frameTimes[frames.upperBound] + frameTimes[frames.upperBound + 1]) / 2
             arguments += ["--to", writer.number(to)]

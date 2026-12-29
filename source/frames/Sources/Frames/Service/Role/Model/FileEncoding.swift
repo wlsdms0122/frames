@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// How an encoder wrote one file (FRAMES-23 Runs): the codec its pictures are written as, whether a hardware encoder
+// How an encoder wrote one file (FRAMES-32 Runs): the codec its pictures are written as, whether a hardware encoder
 // wrote them, the processor that took its frames to the output's values, and its seconds in `outputConversion` and
 // `encode`.
 package struct FileEncoding: Equatable, Sendable {

@@ -10,7 +10,7 @@ import Foundation
 // Probes a media file, an image sequence directory or a page of a PDF through the decoder and reports it as `probe`
 // prints it, and with `--frames` the media time of each of its frames. A file that is there but is no media stops with
 // the decoder's reason, and a page with the reason its decoder refuses it. A PDF of more than one page with no page
-// named reports its page count alone (FRAMES-23).
+// named reports its page count alone (FRAMES-32).
 package struct ProbeReporter: Sendable {
     // MARK: - Property
     private let mediaFacts: any MediaFactProvider
@@ -32,7 +32,7 @@ package struct ProbeReporter: Sendable {
         return try fileReport(of: path, page: page).probe
     }
 
-    // The report `probe --frames` prints: the probe and the media time of each frame in order (FRAMES-23), a video's
+    // The report `probe --frames` prints: the probe and the media time of each frame in order (FRAMES-32), a video's
     // timestamps on its presentation timeline, as the resolved document pins them, an image sequence's frame index /
     // `fps`, the rate `--fps` gives it, and 0 alone for a still and a page. A directory needs `fps` and a file takes none.
     package func framesReport(

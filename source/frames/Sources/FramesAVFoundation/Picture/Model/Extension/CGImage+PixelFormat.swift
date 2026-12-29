@@ -9,7 +9,7 @@ import CoreGraphics
 
 extension CGImage {
     // MARK: - Property
-    // How the image holds its samples, `<bits>-bit <integer | float> <channels>` (FRAMES-23 Runs).
+    // How the image holds its samples, `<bits>-bit <integer | float> <channels>` (FRAMES-32 Runs).
     var pixelFormat: String {
         let hasAlpha = ![.none, .noneSkipFirst, .noneSkipLast].contains(alphaInfo)
         let isGray = colorSpace?.model == .monochrome

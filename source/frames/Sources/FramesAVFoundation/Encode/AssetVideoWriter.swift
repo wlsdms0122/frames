@@ -15,7 +15,7 @@ import VideoToolbox
 // end. Frames come at `size`, and the file's picture is the format's size when it has one, each frame scaled to it. A
 // wait on the writer longer than `deadline` seconds cancels it. A writer that fails, or is let go before it finishes,
 // cancels and removes its file. Its conversion of each frame to the output's values is `outputConversion`, and the rest
-// of appending a frame and finishing the file `encode`, each on the thread that calls it (FRAMES-23 Runs). A frame
+// of appending a frame and finishing the file `encode`, each on the thread that calls it (FRAMES-32 Runs). A frame
 // given as a surface is converted on the GPU where the writer has a GPU converter, and every other frame on the CPU,
 // the reference (FRAMES-21 Pictures).
 final class AssetVideoWriter: VideoWriter {

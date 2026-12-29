@@ -65,7 +65,7 @@ struct TimelineReporterTests {
 
     // MARK: - Initializer
     // MARK: - Test
-    @Test("the machine output is the timeline object FRAMES-23 gives, with places, ranges, transitions, parents and units")
+    @Test("the machine output is the timeline object FRAMES-32 gives, with places, ranges, transitions, parents and units")
     func writesMachineOutput() throws {
         // Given
         let value = try Fixture.json(document)

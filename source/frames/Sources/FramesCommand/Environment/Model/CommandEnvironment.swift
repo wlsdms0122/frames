@@ -21,6 +21,7 @@ package struct CommandEnvironment: Sendable {
             variables: ProcessInfo.processInfo.environment,
             executable: Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0]),
             shippedPacks: resources.appendingPathComponent("packs", isDirectory: true),
+            directory: FileManager.default.currentDirectoryPath,
             standardInput: { FileHandle.standardInput.readDataToEndOfFile() }
         )
     }
@@ -28,6 +29,7 @@ package struct CommandEnvironment: Sendable {
     let variables: [String: String]
     let executable: URL
     let shippedPacks: URL
+    let directory: WorkingDirectory
     private let standardInput: @Sendable () -> Data
 
     // MARK: - Initializer
@@ -35,11 +37,13 @@ package struct CommandEnvironment: Sendable {
         variables: [String: String],
         executable: URL,
         shippedPacks: URL,
+        directory: String,
         standardInput: @escaping @Sendable () -> Data
     ) {
         self.variables = variables
         self.executable = executable
         self.shippedPacks = shippedPacks
+        self.directory = WorkingDirectory(directory)
         self.standardInput = standardInput
     }
 

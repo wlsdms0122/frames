@@ -60,7 +60,7 @@ struct StreamPictureTests {
         }
     }
 
-    // The picture as `extract -` writes it, its colour c of alpha a made straight as c × 255 / a rounded to the
+    // The picture as `extract -o -` writes it, its colour c of alpha a made straight as c × 255 / a rounded to the
     // nearest whole number, halves up, and 0 where a is 0.
     private func pam(of premultiplied: [UInt8]) -> Data {
         let header = "P7\nWIDTH \(width)\nHEIGHT \(height)\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\n"

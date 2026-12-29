@@ -10,7 +10,7 @@ import ToolSupport
 
 // Recognises the lines of a still or of the frames of a video or an image sequence and reports them in reading order,
 // the order a text request's `nth` counts them in. It learns the medium from `frames probe`, checks the times asked
-// against it, and reads the pictures from the picture stream of one `frames extract -` (FRAMES-23 The picture stream),
+// against it, and reads the pictures from the picture stream of one `frames extract -o -` (FRAMES-32 The picture stream),
 // each the frame shown at a media time, read in the colour space `--color-space` names where it names one, a page
 // drawn over white at the scale extract gives, which the lines are divided by so they lie in the page's points. Each
 // picture is recognised as it is read and let go of, so the tool holds one picture at a time over a range however
@@ -72,7 +72,7 @@ struct Recognizer: Sendable {
     ) -> [String] {
         let number = JSONWriter().number
 
-        return [options.media, "-"]
+        return [options.media, "-o", "-"]
             + (options.fps.map { ["--fps", number($0)] } ?? [])
             + (options.page.map { ["--page", "\($0)"] } ?? [])
             + frameTimes.extractOptions(options.selection, of: medium)

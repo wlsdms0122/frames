@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// Where each clip of a resolved sequence lies at a sequence time, as `timeline --at` reports it (FRAMES-23): its box in
+// Where each clip of a resolved sequence lies at a sequence time, as `timeline --at` reports it (FRAMES-32): its box in
 // the coordinates of its own space with the quad it lands on in output pixels, and the quad each mask's bounding
 // rectangle lands on. Every map is the one evaluation draws the clip with: a clip outside its window holds the values
 // of its window's edge and its parents are taken as they are at the time, a storyline clip carries its transition

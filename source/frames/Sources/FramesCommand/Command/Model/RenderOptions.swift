@@ -11,7 +11,7 @@ struct RenderOptions: CommandOptions, Equatable {
         OptionRule(
             "-o",
             value: "<out.mov | out.mp4 | out.png>",
-            help: "The file written, as an absolute path: a .mov master of every frame, an .mp4 delivery of "
+            help: "The file written: a .mov master of every frame, an .mp4 delivery of "
                 + "every frame alone, or a .png of one frame."
         ),
         OptionRule(
@@ -51,7 +51,7 @@ struct RenderOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.document = try arguments.requiredPositional(at: 0)
+        self.document = try arguments.requiredReference(at: 0)
         self.output = try arguments.requiredPath(of: "-o")
         self.time = try arguments.time(of: "--at")
         self.delivery = try arguments.path(of: "--deliver")

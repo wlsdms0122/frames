@@ -7,7 +7,7 @@
 
 import Foundation
 
-// The bytes of an analysis picture as its PNG holds them and `extract`'s stream writes them (FRAMES-23 The picture
+// The bytes of an analysis picture as its PNG holds them and `extract`'s stream writes them (FRAMES-32 The picture
 // stream): `width` by `height` pixels of sRGB RGBA at 8 bits a channel with straight alpha, rows top first and packed,
 // `width × 4` bytes a row.
 package struct AnalysisPixels: Equatable, Sendable {

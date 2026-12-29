@@ -5,6 +5,7 @@
 //  Created by JSilver on 11/28/26.
 //
 
+import Foundation
 import Testing
 @testable import Tracking
 
@@ -34,6 +35,15 @@ struct TrackOptionsTests {
         #expect(sut.minimumConfidence == 0.91 && sut.belowConfidence == .continue)
     }
 
+    @Test("a relative medium is taken from the directory the tool runs in")
+    func takesRelativeMedium() throws {
+        // When
+        let options = try TrackOptions(["shots/take", "--fps", "30", "--at", "1", "--area", "[1, 2, 3, 4]"])
+
+        // Then
+        #expect(options.media == FileManager.default.currentDirectoryPath + "/shots/take")
+    }
+
     @Test("options come in any order around the medium, and the tracker is point where none is named")
     func readsOptionsInAnyOrder() throws {
         // Given
@@ -60,7 +70,7 @@ struct TrackOptionsTests {
             ([String](), "missing <video | image sequence>"),
             (["--at", "1", "--area", "[1, 2, 3, 4]"], "missing <video | image sequence>"),
             (["/a.mp4", "/b.mp4", "--at", "1", "--area", "[1, 2, 3, 4]"], "unexpected argument \"/b.mp4\""),
-            (["a.mp4", "--at", "1", "--area", "[1, 2, 3, 4]"], "<video | image sequence> \"a.mp4\" is not an absolute path, and paths are absolute"),
+            (["", "--at", "1", "--area", "[1, 2, 3, 4]"], "<video | image sequence> \"\" is not a path"),
             (["/a.mp4", "--area", "[1, 2, 3, 4]"], "missing --at <t>"),
             (["/a.mp4", "--at", "1"], "missing --area <area> or --quad <quad>"),
             (["/a.mp4", "--at", "1", "--area", "[1, 2, 3, 4]", "--quad", "[]"], "--area and --quad are not given together"),

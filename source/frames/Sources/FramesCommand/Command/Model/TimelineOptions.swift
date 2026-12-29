@@ -33,7 +33,7 @@ struct TimelineOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.document = try arguments.requiredPositional(at: 0)
+        self.document = try arguments.requiredReference(at: 0)
         self.time = try arguments.time(of: "--at")
         self.nested = arguments.value(of: "--nested")
         self.arguments = try arguments.path(of: "--args")

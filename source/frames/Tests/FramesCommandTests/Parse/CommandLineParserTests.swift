@@ -12,7 +12,7 @@ import Testing
 @Suite("CommandLineParser Tests")
 struct CommandLineParserTests {
     // MARK: - Property
-    private let sut = CommandLineParser()
+    private let sut = CommandLineParser(directory: WorkingDirectory("/work"))
 
     // MARK: - Initializer
     // MARK: - Test
@@ -86,7 +86,7 @@ struct CommandLineParserTests {
                 ["--shapr", "coretext", "probe"],
                 #"unknown option "--shapr". Allowed: --theme, --decoder, --renderer, --mixer, --encoder, --shaper, --memory, --version, --help. Did you mean "--shaper"?"#
             ),
-            (["--theme"], "--theme takes a value, <pack/name | /abs/theme.json>"),
+            (["--theme"], "--theme takes a value, <pack/name | theme.json>"),
             (["--memory", "6gb", "probe"], #"--memory "6gb" is not a size of at least 1MB, <n>MB or <n>GB"#),
             (["--memory", "6 GB", "probe"], #"--memory "6 GB" is not a size of at least 1MB, <n>MB or <n>GB"#),
             (["--memory", "0.5MB", "probe"], #"--memory "0.5MB" is not a size of at least 1MB, <n>MB or <n>GB"#),

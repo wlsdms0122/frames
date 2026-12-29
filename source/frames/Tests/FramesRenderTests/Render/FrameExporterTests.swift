@@ -99,7 +99,7 @@ struct FrameExporterTests {
         // When
         try sut.sheet(
             .medium(path: video, page: nil),
-            range: FrameRange(),
+            range: .whole,
             columns: 2,
             labelFace: face,
             to: output.file("sheet.png")
@@ -137,7 +137,7 @@ struct FrameExporterTests {
         // When
         try sut.sheet(
             .medium(path: video, page: nil),
-            range: FrameRange(),
+            range: .whole,
             columns: 1,
             labelFace: face,
             to: output.file("sheet.png")
@@ -166,7 +166,7 @@ struct FrameExporterTests {
         // When
         try sut.sheet(
             .document(document),
-            range: FrameRange(step: 0.5),
+            range: FrameSelection(from: nil, to: nil, step: .seconds(0.5)),
             columns: 6,
             labelFace: face,
             to: output.file("sheet.png")
@@ -177,6 +177,65 @@ struct FrameExporterTests {
         #expect(sheet.width == 14 + 160 + 14 + 160 + 14)
         #expect(sheet.isPixel(x: 94, y: 59, orange, tolerance: 1.0 / 255))
         #expect(sheet.isPixel(x: 268, y: 59, blue, tolerance: 1.0 / 255))
+    }
+
+    @Test("a sheet with --step frame shows every frame of the range once, at most --max pixels on its longer side")
+    func drawsEveryFrameSheet() throws {
+        // Given
+        let media = try TemporaryDirectory()
+        let output = try TemporaryDirectory()
+        let document = try sequence(in: media)
+        let fps = Double(document.format.frameCount) / document.format.duration
+
+        // When
+        try exporter().sheet(
+            .document(document),
+            range: FrameSelection(from: 0, to: 3 / fps, step: .frame),
+            maximumSide: 80,
+            columns: 6,
+            labelFace: try labelFace(),
+            to: output.file("sheet.png")
+        )
+
+        // Then
+        let sheet = try picture(at: output.file("sheet.png"))
+        #expect(sheet.width == 14 + 3 * (80 + 14))
+    }
+
+    @Test("a sheet with --crop shows the region of every frame at its own size, and one that holds no picture stops")
+    func drawsCroppedSheet() throws {
+        // Given
+        let media = try TemporaryDirectory()
+        let output = try TemporaryDirectory()
+        let document = try sequence(in: media)
+        let face = try labelFace()
+        let sut = exporter()
+
+        // When
+        try sut.sheet(
+            .document(document),
+            range: FrameSelection(from: nil, to: nil, step: .seconds(0.5)),
+            crop: Rectangle(x: 40, y: 20, width: 60, height: 40),
+            columns: 6,
+            labelFace: face,
+            to: output.file("sheet.png")
+        )
+        let error = #expect(throws: ExportError.self) {
+            try sut.sheet(
+                .document(document),
+                range: .whole,
+                crop: Rectangle(x: 160, y: 0, width: 10, height: 10),
+                columns: 6,
+                labelFace: face,
+                to: output.file("empty.png")
+            )
+        }
+
+        // Then
+        let sheet = try picture(at: output.file("sheet.png"))
+        #expect(sheet.width == 14 + 60 + 14 + 60 + 14)
+        #expect(sheet.isPixel(x: 44, y: 49, orange, tolerance: 1.0 / 255))
+        #expect(error == .emptyCrop(Rectangle(x: 160, y: 0, width: 10, height: 10), size: document.format.size))
     }
 
     @Test("a sheet cell of a frame with motion blur is the frame as the renderer draws it, the mean of its samples")
@@ -196,7 +255,7 @@ struct FrameExporterTests {
         // When
         try sut.sheet(
             .document(document),
-            range: FrameRange(step: 0.5),
+            range: FrameSelection(from: nil, to: nil, step: .seconds(0.5)),
             columns: 6,
             labelFace: face,
             to: output.file("sheet.png")
@@ -219,7 +278,7 @@ struct FrameExporterTests {
         let sut = exporter()
 
         // When
-        let report = try sut.extract(.medium(path: video, page: nil), range: ExtractRange(from: 1, to: nil, step: nil), to: directory)
+        let report = try sut.extract(.medium(path: video, page: nil), range: FrameSelection(from: 1, to: nil, step: nil), to: directory)
         let files = report.frames.map(\.file)
 
         // Then
@@ -242,7 +301,7 @@ struct FrameExporterTests {
         let sut = exporter()
 
         // When
-        let range = ExtractRange(from: 0.2, to: 0.8, step: .seconds(0.2))
+        let range = FrameSelection(from: 0.2, to: 0.8, step: .seconds(0.2))
         let report = try sut.extract(.document(document), range: range, to: output.path)
         let files = report.frames.map(\.file)
 
@@ -274,7 +333,7 @@ struct FrameExporterTests {
         #expect(throws: ExportError.outputExtension(path: output.file("sheet.jpg"))) {
             try sut.sheet(
                 .document(document),
-                range: FrameRange(),
+                range: .whole,
                 columns: 6,
                 labelFace: face,
                 to: output.file("sheet.jpg")
@@ -283,17 +342,17 @@ struct FrameExporterTests {
         #expect(throws: ExportError.nonPositiveColumns(0)) {
             try sut.sheet(
                 .document(document),
-                range: FrameRange(),
+                range: .whole,
                 columns: 0,
                 labelFace: face,
                 to: output.file("sheet.png")
             )
         }
         #expect(throws: ExportError.notVideo(path: still, kind: .image)) {
-            try sut.sheet(.medium(path: still, page: nil), range: FrameRange(), columns: 6, labelFace: face, to: output.file("sheet.png"))
+            try sut.sheet(.medium(path: still, page: nil), range: .whole, columns: 6, labelFace: face, to: output.file("sheet.png"))
         }
         #expect(throws: ExportError.notVideo(path: page, kind: .page)) {
-            try sut.sheet(.medium(path: page, page: nil), range: FrameRange(), columns: 6, labelFace: face, to: output.file("sheet.png"))
+            try sut.sheet(.medium(path: page, page: nil), range: .whole, columns: 6, labelFace: face, to: output.file("sheet.png"))
         }
         #expect(throws: ExportError.missingMedia(path: media.file("none.mov"))) {
             try sut.extract(.medium(path: media.file("none.mov"), page: nil), range: .whole, to: output.file("frames"))
@@ -338,7 +397,7 @@ struct FrameExporterTests {
         #expect(throws: MemoryError.self) {
             try sut.sheet(
                 .document(document),
-                range: FrameRange(step: 0.3),
+                range: FrameSelection(from: nil, to: nil, step: .seconds(0.3)),
                 columns: 4,
                 labelFace: face,
                 to: output.file("sheet.png")
@@ -395,7 +454,7 @@ struct FrameExporterTests {
         // When
         try sut.sheet(
             .document(document),
-            range: FrameRange(step: 0.3),
+            range: FrameSelection(from: nil, to: nil, step: .seconds(0.3)),
             columns: 4,
             labelFace: face,
             to: output.file("sheet.png")
@@ -439,7 +498,7 @@ struct FrameExporterTests {
         let sut = exporter(budget: budget)
 
         // When
-        let files = try sut.extract(.document(document), range: ExtractRange(from: nil, to: nil, step: .seconds(0.5)), to: output.file("frames"))
+        let files = try sut.extract(.document(document), range: FrameSelection(from: nil, to: nil, step: .seconds(0.5)), to: output.file("frames"))
             .frames
 
         // Then
@@ -459,12 +518,12 @@ struct FrameExporterTests {
         // When
         let everyFrame = try sut.extract(
             .medium(path: video, page: nil),
-            range: ExtractRange(from: 0.05, to: nil, step: .frame),
+            range: FrameSelection(from: 0.05, to: nil, step: .frame),
             to: output.file("frames")
         )
         let stepped = try sut.extract(
             .medium(path: video, page: nil),
-            range: ExtractRange(from: nil, to: nil, step: .seconds(0.2)),
+            range: FrameSelection(from: nil, to: nil, step: .seconds(0.2)),
             to: output.file("stepped")
         )
 
@@ -489,7 +548,7 @@ struct FrameExporterTests {
         // When
         let report = try sut.extract(
             .document(document),
-            range: ExtractRange(from: 0.25, to: 0.55, step: .frame),
+            range: FrameSelection(from: 0.25, to: 0.55, step: .frame),
             to: output.path
         )
 
@@ -593,10 +652,10 @@ struct FrameExporterTests {
 
         // When, Then
         #expect(throws: ExportError.rangeOfStill(path: still, kind: .image)) {
-            try sut.extract(.medium(path: still, page: nil), range: ExtractRange(from: nil, to: nil, step: .frame), to: output.file("frames"))
+            try sut.extract(.medium(path: still, page: nil), range: FrameSelection(from: nil, to: nil, step: .frame), to: output.file("frames"))
         }
         #expect(throws: ExportError.rangeOfStill(path: page, kind: .page)) {
-            try sut.extract(.medium(path: page, page: nil), range: ExtractRange(from: 0, to: nil, step: nil), to: output.file("frames"))
+            try sut.extract(.medium(path: page, page: nil), range: FrameSelection(from: 0, to: nil, step: nil), to: output.file("frames"))
         }
         #expect(throws: ExportError.noPicture(path: tone)) {
             try sut.extract(.medium(path: tone, page: nil), range: .whole, to: output.file("frames"))
@@ -624,7 +683,7 @@ struct FrameExporterTests {
         // When
         let report = try sut.extract(
             .imageSequence(directory: directory, fps: 4),
-            range: ExtractRange(from: nil, to: nil, step: .frame),
+            range: FrameSelection(from: nil, to: nil, step: .frame),
             to: output.path
         )
 
@@ -649,7 +708,7 @@ struct FrameExporterTests {
         // When
         let report = try sut.extract(
             .imageSequence(directory: directory, fps: 2),
-            range: ExtractRange(from: nil, to: nil, step: .frame),
+            range: FrameSelection(from: nil, to: nil, step: .frame),
             colorSpace: .rec709,
             to: output.path
         )
@@ -721,7 +780,7 @@ struct FrameExporterTests {
         let media = try TemporaryDirectory()
         let output = try TemporaryDirectory()
         let video = try await self.video(in: media)
-        let range = ExtractRange(from: nil, to: nil, step: .frame)
+        let range = FrameSelection(from: nil, to: nil, step: .frame)
         let sut = exporter()
 
         // When
@@ -752,11 +811,11 @@ struct FrameExporterTests {
         let page = media.file("card.pdf")
         try PageWriter().write(width: 100, height: 50, content: "0 0 1 rg 0 0 50 50 re f", to: page)
         let frames = try imageSequence(in: media, colors: colors)
-        let sources: [(FrameSource, ExtractRange, times: [String], scale: String)] = [
-            (.document(document), ExtractRange(from: nil, to: nil, step: .seconds(0.25)), ["0", "0.25", "0.5", "0.75"], "1"),
+        let sources: [(FrameSource, FrameSelection, times: [String], scale: String)] = [
+            (.document(document), FrameSelection(from: nil, to: nil, step: .seconds(0.25)), ["0", "0.25", "0.5", "0.75"], "1"),
             (.medium(path: still, page: nil), .whole, ["0"], "1"),
             (.medium(path: page, page: 1), .whole, ["0"], "4"),
-            (.imageSequence(directory: frames, fps: 10), ExtractRange(from: nil, to: nil, step: .frame), ["0", "0.1", "0.2", "0.3"], "1")
+            (.imageSequence(directory: frames, fps: 10), FrameSelection(from: nil, to: nil, step: .frame), ["0", "0.1", "0.2", "0.3"], "1")
         ]
         let sut = exporter()
 
@@ -805,7 +864,7 @@ struct FrameExporterTests {
         #expect(throws: Never.self) {
             try sut.extract(
                 .document(document),
-                range: ExtractRange(from: nil, to: nil, step: .frame),
+                range: FrameSelection(from: nil, to: nil, step: .frame),
                 to: PictureStream(descriptor: writing)
             )
         }

@@ -14,7 +14,7 @@
 // front of each corner pin's horizon before that corner pin carries it. The same map is also `planeTransform`, the
 // chain with every corner pin left out, P_n R_n ... P_1 R_1 T, where the item lies on its plane, then each of
 // `planeCornerPins` in order, the corner pins an item reports, innermost first, each its picture's destination and
-// corner pin carried into the coordinates `planeTransform` gives (FRAMES-23 Item transforms).
+// corner pin carried into the coordinates `planeTransform` gives (FRAMES-32 Item transforms).
 struct GraphicsState: Equatable, Sendable {
     // MARK: - Property
     let innerTransform: AffineTransform

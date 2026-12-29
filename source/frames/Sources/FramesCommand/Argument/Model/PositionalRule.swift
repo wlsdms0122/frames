@@ -10,12 +10,12 @@ struct PositionalRule: Equatable, Sendable {
     // MARK: - Property
     static let document = PositionalRule(
         "<document.json>",
-        help: "A document, a template or a resolved document: an absolute path, a pack template <pack>/<name>, "
+        help: "A document, a template or a resolved document: a path, a pack template <pack>/<name>, "
             + "or - for standard input."
     )
     static let frameSource = PositionalRule(
         "<video | image sequence | document.json>",
-        help: "A video as an absolute path, an image sequence as the absolute path of its directory, or a "
+        help: "A video, an image sequence named by its directory, or a "
             + "document: a .json file, a pack template <pack>/<name>, or - for standard input."
     )
 

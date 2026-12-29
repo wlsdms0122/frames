@@ -5,6 +5,8 @@
 //  Created by JSilver on 11/17/26.
 //
 
+import Foundation
+
 // The tool's command line. frames runs a tool with the global options written before its name and then the arguments
 // after it (FRAMES-25 Tools), so the arguments begin with those of frames' global options that apply to the commands
 // the tool runs, each with a value, which it gives every frames command it runs. The rest are the tool's own: the
@@ -117,12 +119,12 @@ struct TrackOptions: Equatable, Sendable {
 
         guard let media = positionals.first else { throw TrackError.missingMedia }
         guard positionals.count == 1 else { throw TrackError.unexpectedArgument(argument: positionals[1]) }
-        guard media.hasPrefix("/") else { throw TrackError.relativePath(path: media) }
+        guard !media.isEmpty else { throw TrackError.emptyPath }
         guard let time = try Self.time(values["--at"], option: "--at") else {
             throw TrackError.missingOption(option: "--at <t>")
         }
 
-        self.media = media
+        self.media = media.hasPrefix("/") ? media : URL(fileURLWithPath: media).standardizedFileURL.path
         self.fps = try values["--fps"].map { text in
             guard let fps = Double(text), fps.isFinite, fps > 0 else {
                 throw TrackError.invalidValue(option: "--fps", value: text, expected: "a number above 0")

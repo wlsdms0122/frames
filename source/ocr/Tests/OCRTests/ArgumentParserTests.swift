@@ -5,6 +5,7 @@
 //  Created by JSilver on 11/28/26.
 //
 
+import Foundation
 import Testing
 
 @testable import OCR
@@ -14,6 +15,22 @@ struct ArgumentParserTests {
     // MARK: - Property
     // MARK: - Initializer
     // MARK: - Test
+    @Test("a relative medium is taken from the directory the tool runs in")
+    func takesRelativeMedium() throws {
+        // Given
+        let sut = ArgumentParser()
+
+        // When
+        let invocation = try sut.invocation(of: ["shots/card.png"])
+
+        // Then
+        guard case let .recognize(options) = invocation else {
+            Issue.record("the arguments name a medium")
+            return
+        }
+        #expect(options.media == FileManager.default.currentDirectoryPath + "/shots/card.png")
+    }
+
     @Test("every option is read, and frames' global options are kept in order for the commands the tool runs")
     func readsOptions() throws {
         // Given
@@ -69,7 +86,7 @@ struct ArgumentParserTests {
         "a command line the tool cannot read stops, naming what is wrong",
         arguments: [
             ([], "missing <image | pdf | video | image sequence>"),
-            (["card.png"], #"<image | pdf | video | image sequence> "card.png" is not an absolute path, and paths are absolute"#),
+            ([""], #"<image | pdf | video | image sequence> "" is not a path"#),
             (["/abs/a.png", "/abs/b.png"], #"unexpected argument "/abs/b.png""#),
             (
                 ["/abs/a.png", "--tracker", "point"],

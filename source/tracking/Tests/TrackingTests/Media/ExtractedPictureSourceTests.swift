@@ -67,8 +67,8 @@ struct ExtractedPictureSourceTests {
 
         // Then
         let extracts = frames.commands.filter { $0.first == "extract" }
-        #expect(extracts.map { Array($0[1...2]) } == [["/media/clip.mp4", "-"], ["/media/clip.mp4", "-"]])
-        #expect(extracts.map { Array($0[3...]) } == [
+        #expect(extracts.map { Array($0[1...3]) } == [["/media/clip.mp4", "-o", "-"], ["/media/clip.mp4", "-o", "-"]])
+        #expect(extracts.map { Array($0[4...]) } == [
             ["--step", "frame", "--from", "0.5", "--to", "0.8200000000000001", "--color-space", "rec709"],
             ["--step", "frame", "--from", "0", "--to", "0.5", "--color-space", "rec709"]
         ])

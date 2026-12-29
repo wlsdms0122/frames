@@ -11,7 +11,7 @@ struct InstallOptions: CommandOptions, Equatable {
     static let positionals = [
         PositionalRule(
             "<directory>",
-            help: "The pack's directory, as an absolute path. Its name is the pack's name."
+            help: "The pack's directory. Its name is the pack's name."
         )
     ]
 

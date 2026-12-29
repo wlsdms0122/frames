@@ -283,5 +283,5 @@ frames/
 2. Resolve and `timeline`: templates, packs, areas and points, text layout and the time plan without rendering, tested against [FRAMES-8](../spec/FRAMES-8/SPEC.md).
 3. Evaluate: display lists at a time and the mix plan, tested as data without drawing.
 4. The first roles, `avfoundation` and `quartz`: the decoder, the renderer (pictures, paths, glyphs, adjustments, filters, LUTs, blend modes, masks, mattes and track mattes), the mixer, and the encoder for ProRes and H.264. Checked against [FRAMES-24](../spec/FRAMES-24/SPEC.md) with `still` and `sheet`.
-5. `transcode`, `probe`, `extract`, `sheet`, `evaluate`, `locate`, `packs`, and the machine output of [FRAMES-23](../spec/FRAMES-23/SPEC.md).
+5. `transcode`, `probe`, `extract`, `sheet`, `evaluate`, `locate`, `packs`, and the machine output of [FRAMES-32](../spec/FRAMES-32/SPEC.md).
 6. The presets of the pack `frames`, the base theme, the packs in `packs/`, the tools of `tracking` and `ocr` among them, and the how-tos.

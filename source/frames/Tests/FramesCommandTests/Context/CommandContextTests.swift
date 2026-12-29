@@ -38,6 +38,7 @@ struct CommandContextTests {
                 variables: [:],
                 executable: URL(fileURLWithPath: "/nonexistent/frames"),
                 shippedPacks: URL(fileURLWithPath: "/nonexistent", isDirectory: true),
+                directory: "/work",
                 standardInput: { Data() }
             )
         )
@@ -73,9 +74,10 @@ struct CommandContextTests {
         let scanner = ArgumentScanner(
             command: "extract",
             rules: ExtractOptions.rules,
-            positionals: ExtractOptions.positionals
+            positionals: ExtractOptions.positionals,
+            directory: WorkingDirectory("/work")
         )
-        let options = try ExtractOptions(try scanner.scan([video, directory, "--step", "0.5"]))
+        let options = try ExtractOptions(try scanner.scan([video, "-o", directory, "--step", "0.5"]))
 
         // When
         try ExtractCommand().run(options, in: sut)

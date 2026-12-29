@@ -1,24 +1,24 @@
 //
-//  ExtractRange.swift
+//  FrameSelection.swift
 //  Frames
 //
 //  Created by JSilver on 11/28/26.
 //
 
-// The frames `extract` writes, as `--from`, `--to` and `--step` give them (FRAMES-23). `whole` is none of them given:
+// The frames `extract` and `sheet` take, as `--from`, `--to` and `--step` give them (FRAMES-32). `whole` is none of them given:
 // the one frame of a still and a page, and over anything else the frames from 0 to the end at a step of a second.
 // `written` is any of them given, each bound nil where its option is not and the step a second where `--step` is not,
-// which a still and a page refuse, since they have one frame at time 0.
-package enum ExtractRange: Equatable, Sendable {
+// which `extract` refuses of a still and a page, since they have one frame at time 0.
+package enum FrameSelection: Equatable, Sendable {
     case whole
-    case written(from: Double?, to: Double?, step: ExtractStep)
+    case written(from: Double?, to: Double?, step: FrameStep)
 
     // MARK: - Property
     // The step of a range whose `--step` is not given.
-    package static let defaultStep = ExtractStep.seconds(1)
+    package static let defaultStep = FrameStep.seconds(1)
 
     // The range's bounds and its step, the whole of the media or sequence at the default step for `whole`.
-    var bounds: (from: Double?, to: Double?, step: ExtractStep) {
+    var bounds: (from: Double?, to: Double?, step: FrameStep) {
         switch self {
         case .whole:
             (nil, nil, Self.defaultStep)
@@ -33,7 +33,7 @@ package enum ExtractRange: Equatable, Sendable {
     package init(
         from: Double?,
         to: Double?,
-        step: ExtractStep?
+        step: FrameStep?
     ) {
         guard from != nil || to != nil || step != nil else {
             self = .whole

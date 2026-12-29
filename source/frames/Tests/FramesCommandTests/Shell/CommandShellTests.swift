@@ -155,11 +155,8 @@ struct CommandShellTests {
             (["timeline", "/abs/doc.json", "--fps", "30"], #"timeline: unknown option "--fps". Allowed: --at, --nested, --args, --json"#),
             (["timeline", "/abs/doc.json", "--args"], "timeline: --args takes a value, <args.json>"),
             (["timeline", "/abs/doc.json", "--nested"], "timeline: --nested takes a value, <place>"),
-            (
-                ["timeline", "doc.json"],
-                #"timeline: the document "doc.json" is not an absolute path, <pack>/<name> or -, and paths are absolute"#
-            ),
-            (["timeline", "a/b/c.json"], #"timeline: the document "a/b/c.json" is not an absolute path, <pack>/<name> or -, and paths are absolute"#),
+            (["timeline", "/nowhere/../doc.json"], "/nowhere/../doc.json: the file is not there"),
+            (["timeline", ""], #"timeline: the document "" is not a path, <pack>/<name> or -"#),
             (["timeline", "/nowhere/doc.json"], "/nowhere/doc.json: the file is not there"),
             (["timeline", "nopack/intro"], #"timeline: unknown template "nopack/intro". There is no pack "nopack", and the packs are frames"#),
             (["--decoder", "ffmpeg", "theme"], #"--decoder: unknown decoder "ffmpeg". Known: avfoundation, avfoundation-cpu"#),
@@ -170,7 +167,6 @@ struct CommandShellTests {
             (["--encoder", "ffmpeg", "theme"], #"--encoder: unknown encoder "ffmpeg". Known: avfoundation"#),
             (["--memory", "8G", "theme"], #"--memory "8G" is not a size of at least 1MB, <n>MB or <n>GB"#),
             (["theme", "/abs/doc.json", "base"], #"theme: unexpected argument "base""#),
-            (["theme", "base"], #"theme: the document "base" is not an absolute path, <pack>/<name> or -, and paths are absolute"#),
             (["theme", "--nested", "clips[0]"], "theme: missing <document.json>"),
             (["theme", "--args", "/abs/args.json"], "theme: missing <document.json>"),
             (["frames-nowhere"], #"unknown command "frames-nowhere""#)
