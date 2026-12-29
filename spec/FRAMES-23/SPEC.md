@@ -1,6 +1,7 @@
 # FRAMES-23: Command line and machine output
 
 Status: accepted
+Superseded-By: FRAMES-32
 
 ## Summary
 

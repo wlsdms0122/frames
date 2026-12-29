@@ -1,6 +1,6 @@
 # FRAMES-32: Command line and machine output
 
-Status: draft
+Status: accepted
 Supersedes: FRAMES-23
 
 ## Summary
