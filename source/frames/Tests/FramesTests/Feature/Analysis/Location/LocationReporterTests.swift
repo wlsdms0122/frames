@@ -488,7 +488,7 @@ struct LocationReporterTests {
         #expect(reports.map { $0.hits.contains { $0.origin?.id == "slider" } } == [false, true, true, false])
     }
 
-    @Test("the machine output is the locate object FRAMES-23 gives, with media only on a picture of media")
+    @Test("the machine output is the locate object FRAMES-32 gives, with media only on a picture of media")
     func writesMachineOutput() {
         // Given
         let report = LocationReport(hits: [

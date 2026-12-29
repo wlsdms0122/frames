@@ -8,7 +8,7 @@
 // What a decoder has read since it was made: each medium whose pictures it read, by each conversion it read them by, in
 // the order it first read each; its seconds in `decode` and `workingConversion` summed over every thread it read on,
 // sound included in `decode`; the part of those seconds it spent reading ahead on threads of its own; and the seconds
-// its callers waited on that reading (FRAMES-23 Runs). A decoder that reads nothing ahead has none of either.
+// its callers waited on that reading (FRAMES-32 Runs). A decoder that reads nothing ahead has none of either.
 package struct MediaReadings: Equatable, Sendable {
     // MARK: - Property
     package let media: [MediumReading]

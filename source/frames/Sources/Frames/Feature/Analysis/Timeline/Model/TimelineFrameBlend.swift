@@ -6,7 +6,7 @@
 //
 
 // The second frame of the mixed picture a clip shows at the time `timeline --at` names, as its entry's `frameBlend`
-// gives it (FRAMES-23): the pinned media time of frame i + 1 and its weight in the mix (FRAMES-31 The picture).
+// gives it (FRAMES-32): the pinned media time of frame i + 1 and its weight in the mix (FRAMES-31 The picture).
 struct TimelineFrameBlend: Equatable, Sendable {
     // MARK: - Property
     let mediaTime: Double

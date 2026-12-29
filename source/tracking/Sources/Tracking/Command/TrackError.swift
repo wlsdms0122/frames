@@ -11,7 +11,7 @@ import ToolSupport
 enum TrackError: Error, Equatable, CustomStringConvertible, Sendable {
     case missingMedia
     case unexpectedArgument(argument: String)
-    case relativePath(path: String)
+    case emptyPath
     case unknownOption(option: String, allowed: [String])
     case missingValue(option: String, placeholder: String)
     case repeatedOption(option: String)
@@ -47,8 +47,8 @@ enum TrackError: Error, Equatable, CustomStringConvertible, Sendable {
         case let .unexpectedArgument(argument):
             "unexpected argument \(quoted(argument))"
 
-        case let .relativePath(path):
-            "<video | image sequence> \(quoted(path)) is not an absolute path, and paths are absolute"
+        case .emptyPath:
+            "<video | image sequence> \"\" is not a path"
 
         case let .unknownOption(option, allowed):
             "unknown option \(quoted(option)). Allowed: \(allowed.joined(separator: ", "))"

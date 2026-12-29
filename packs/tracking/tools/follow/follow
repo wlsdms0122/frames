@@ -90,7 +90,7 @@ request, the spans tracked and the frames lost, and the document is still printe
 confidence tracking/track gives it, and where frames were tracked with a confidence below the least asked, a line on
 standard error names those frames, whose motion may lie off the target.
 
-  <document.json | ->           The document, as an absolute path, or - for standard input.
+  <document.json | ->           The document, or - for standard input.
   --tracker <name>              The tracker of the run, given to tracking/track for every request that names none.
                                 Default: none given, so tracking/track tracks with its own default.
   --min-confidence <c>          The least confidence, from 0 to 1, given to tracking/track for every request.
@@ -425,7 +425,7 @@ def keyframe_target(request, keyframe, entry, lies, times):
 
 def media_pixels(times, lies, instant, where):
     """The map that carries points in output pixels at an instant into the pixels of the media a motion lies on: the
-    inverse of H(`rect` -> `quad`) of the clip whose media it is, as `timeline --at` reports its box (FRAMES-23)."""
+    inverse of H(`rect` -> `quad`) of the clip whose media it is, as `timeline --at` reports its box (FRAMES-32)."""
     place = lies["clip"]
     box = times.shown(place, instant)["box"]
     if box is None:

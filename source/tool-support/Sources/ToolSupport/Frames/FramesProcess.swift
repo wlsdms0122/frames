@@ -9,8 +9,8 @@ import Foundation
 
 // One run of a frames command, started when it is made. Its standard output is a pipe the tool reads, and its
 // standard error is drained whole, so a message of any length never holds it. Let go of, it closes its end of the
-// output and waits for the command, so no command the tool starts outlives it: `extract -` that finds its reader gone
-// writes nothing more and exits with 0 (FRAMES-23 The picture stream).
+// output and waits for the command, so no command the tool starts outlives it: `extract -o -` that finds its reader gone
+// writes nothing more and exits with 0 (FRAMES-32 The picture stream).
 public final class FramesProcess {
     // MARK: - Property
     private static let prefix = "frames: "

@@ -23,7 +23,7 @@ public struct RecognizeTool: Sendable {
         frame, under its media time.
 
           <image | pdf | video | image sequence>  An image or a PDF, read whole, or a video or an image sequence's \
-        directory, read at --at or over a range, as an absolute path.
+        directory, read at --at or over a range.
           --fps <rate>                            The rate of an image sequence, named by its directory, as its media \
         form's fps, above 0. An image sequence needs it, and nothing else takes it.
           --page <n>                              The page of a PDF, from 1. Default: the one page of a PDF of one \

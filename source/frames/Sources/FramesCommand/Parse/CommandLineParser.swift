@@ -14,8 +14,8 @@ struct CommandLineParser: Sendable {
     static let rules = [
         OptionRule(
             "--theme",
-            value: "<pack/name | /abs/theme.json>",
-            help: "A theme merged under every document's own theme: a pack theme or a JSON file as an absolute path."
+            value: "<pack/name | theme.json>",
+            help: "A theme merged under every document's own theme: a pack theme or a JSON file."
         )
     ] + RoleFactory().rules + [
         OptionRule(
@@ -29,8 +29,12 @@ struct CommandLineParser: Sendable {
     private static let memory = "--memory"
     private static let version = "--version"
 
+    private let directory: WorkingDirectory
+
     // MARK: - Initializer
-    init() { }
+    init(directory: WorkingDirectory) {
+        self.directory = directory
+    }
 
     // MARK: - Public
     func parse(_ arguments: [String]) throws -> Invocation {
@@ -63,7 +67,7 @@ struct CommandLineParser: Sendable {
         }
 
         let options = GlobalOptions(
-            theme: values["--theme"],
+            theme: values["--theme"].map(directory.reference),
             decoder: values["--decoder"],
             renderer: values["--renderer"],
             mixer: values["--mixer"],

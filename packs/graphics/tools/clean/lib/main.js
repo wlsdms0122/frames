@@ -1,5 +1,5 @@
 import { lstat, readdir, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { CACHE, cacheEntry } from "../../render/lib/cache.js";
 import { Stop, quoted } from "../../render/lib/stop.js";
 
@@ -13,7 +13,7 @@ Removes from the cache of graphics/render each sequence it has not drawn or foun
 or with --all every sequence, and each partial directory whose drawing process is no longer running. Prints one line
 of the directories it removed and kept. Any other file or folder in the cache is left alone.
 
-  --cache <dir>      The cache, an absolute path. Default: ~/Library/Caches/frames-graphics
+  --cache <dir>      The cache. Default: ~/Library/Caches/frames-graphics
   --unused <days>    Removes the sequences not used for this many days, a number above 0. Default: ${UNUSED}
   --all              Removes every sequence.
   --dry-run          Removes nothing, and prints what it would remove.
@@ -33,8 +33,8 @@ function parse(argv) {
         }
         options.unused = Number(value);
       } else {
-        if (!value.startsWith("/")) throw new Stop(`--cache ${quoted(value)} is not an absolute path, and paths are absolute`);
-        options.cache = value;
+        if (value === "") throw new Stop('--cache "" is not a path');
+        options.cache = resolve(value);
       }
     } else if (argument === "--all") {
       options.all = true;

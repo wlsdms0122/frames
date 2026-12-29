@@ -20,11 +20,11 @@ frames graphics/render /path/to/edit.json | frames render - -o /path/to/out/edit
 
 | Option | Meaning |
 | --- | --- |
-| `<document.json \| ->` | the document, an absolute path, or `-` for standard input. It is a sequence document |
-| `--cache <dir>` | where drawn sequences are kept and found again, an absolute path. Default `~/Library/Caches/frames-graphics` |
-| `--chrome <path>` | the Chrome executable that draws, an absolute path. Default `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` |
+| `<document.json \| ->` | the document, or `-` for standard input. It is a sequence document |
+| `--cache <dir>` | where drawn sequences are kept and found again. Default `~/Library/Caches/frames-graphics` |
+| `--chrome <path>` | the Chrome executable that draws. Default `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` |
 | `--pages <n>` | the browser pages that draw one request at once, each over its own run of frames, a whole number above 0. Default 4. A request gets one page for each 20 frames at most |
-| `--args <args.json>` | the arguments of a template document, an absolute path. `frames theme` and `frames timeline` read the document with them, since an argument can change its theme and its clips' ranges. Default: none, so a template takes its defaults |
+| `--args <args.json>` | the arguments of a template document. `frames theme` and `frames timeline` read the document with them, since an argument can change its theme and its clips' ranges. Default: none, so a template takes its defaults |
 | `--help` | prints the usage |
 
 The tool asks the frames that runs it, which frames names in the environment variable `FRAMES_EXECUTABLE`, for the theme each request's sequence resolves with, the faces of the pack fonts that theme's `font` is set in, and the media range each clip plays, and passes on to it the options frames writes before a tool's name (`--theme`, `--renderer` and the rest). It asks about a copy of the document in which each request is an image sequence of one transparent frame that lasts the request's frames, or a day where it gives no `duration`, another tool's `media` request a day's such sequence, its `area` or `crop` request the rectangle `[0, 0, 1, 1]`, and its `motion` request is removed: `frames timeline <copy> --json` once, and `frames theme <copy>` and `frames theme <copy> --faces` once for each sequence that holds a request, each with `--nested <place>` for a nested one. A document without a request is printed as it is and frames is not asked. Without `FRAMES_EXECUTABLE`, as when the tool is run other than by frames, a document with a request stops, and a command of frames that fails stops with what it wrote. Another tool's request anywhere else stops, to be filled first.

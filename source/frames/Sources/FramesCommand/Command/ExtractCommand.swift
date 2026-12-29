@@ -14,12 +14,12 @@ import Frames
 struct ExtractCommand: Command {
     // MARK: - Property
     let name = "extract"
-    let synopsis = "<video | image sequence | image | pdf | document.json> <outdir | -> [--fps <rate>] [--page <n>] "
+    let synopsis = "<video | image sequence | image | pdf | document.json> -o <outdir | -> [--fps <rate>] [--page <n>] "
         + "[--from <t>] [--to <t>] [--step 1|frame] [--color-space <name>] [--json]"
     let summary = "Writes frames as full-size analysis pictures, PNG files named by their index, 0000.png, 0001.png "
         + "and on. A document gives its frames at sequence times as still draws them, a video or an image sequence "
         + "the frames shown at media times, or with --step frame every frame once, and an image or a page of a PDF "
-        + "its one picture at time 0, a page drawn whole over white at the scale the machine output gives. With - "
+        + "its one picture at time 0, a page drawn whole over white at the scale the machine output gives. With -o - "
         + "they go to standard output as a stream of PAM images, each with its frame's time and scale in its header."
 
     // MARK: - Initializer

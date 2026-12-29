@@ -16,7 +16,7 @@ struct RunProgressTests {
 
     // MARK: - Initializer
     // MARK: - Test
-    @Test("a line of --progress json is the progress object FRAMES-23 gives on one line, its seconds to the microsecond")
+    @Test("a line of --progress json is the progress object FRAMES-32 gives on one line, its seconds to the microsecond")
     func writesJSONLine() {
         // When
         let line = JSONWriter().writeLine(sut.machineOutput)

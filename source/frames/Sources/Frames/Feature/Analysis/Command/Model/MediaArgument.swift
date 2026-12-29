@@ -7,7 +7,7 @@
 
 import Foundation
 
-// The medium a command that reads media at media times is given (FRAMES-23): a directory is an image sequence, read at
+// The medium a command that reads media at media times is given (FRAMES-32): a directory is an image sequence, read at
 // the rate `--fps` gives it, since its files hold none, and any other path a file, which holds its own rate and takes
 // no `--fps`.
 package enum MediaArgument: Equatable, Sendable {

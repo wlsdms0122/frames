@@ -12,16 +12,19 @@ struct ArgumentScanner: Sendable {
     private let command: String
     private let rules: [OptionRule]
     private let positionals: [PositionalRule]
+    private let directory: WorkingDirectory
 
     // MARK: - Initializer
     init(
         command: String,
         rules: [OptionRule],
-        positionals: [PositionalRule]
+        positionals: [PositionalRule],
+        directory: WorkingDirectory
     ) {
         self.command = command
         self.rules = rules
         self.positionals = positionals
+        self.directory = directory
     }
 
     // MARK: - Public
@@ -65,7 +68,8 @@ struct ArgumentScanner: Sendable {
             rules: rules,
             positionals: scanned,
             values: values,
-            flags: flags
+            flags: flags,
+            directory: directory
         )
     }
 

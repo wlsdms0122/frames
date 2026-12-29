@@ -15,7 +15,7 @@ import Foundation
 // the input is carried over. A picture is written in the source's colour space when a sequence can be output in it, in
 // `srgb` otherwise, or in the one `--color-space` names: read as a sequence of that space reads a media clip with
 // `toneMap` true, so an HDR source is tone mapped to the space's peak where its own is above it, or, where the
-// decoder's reading is the platform's, read once by the platform's colour management into that space (FRAMES-23).
+// decoder's reading is the platform's, read once by the platform's colour management into that space (FRAMES-32).
 // Everything that can stop does before anything is written, in this order: `--max`, the input and its page, `--scale`
 // on a source with pixels of its own, the paths, `--max` on a page, the output extension, `--codec` and
 // `--color-space`, a video's sound or frame rate, the size `--max` gives a video, the decoder on the input, for a
@@ -137,7 +137,7 @@ package struct Transcoder: Sendable {
         return TranscodeFormat(target)
     }
 
-    // A page is drawn whole at `--scale` pixels per point, or at the scale `extract` writes it at (FRAMES-23). The
+    // A page is drawn whole at `--scale` pixels per point, or at the scale `extract` writes it at (FRAMES-32). The
     // decoder's reading reads it where it can, and the platform's fonts and colour management read a page that reading
     // refuses for its fonts; a page the platform reading refuses too stops.
     private func transcodePage(

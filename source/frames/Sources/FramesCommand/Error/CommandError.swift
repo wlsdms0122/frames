@@ -16,7 +16,6 @@ enum CommandError: Error, Equatable, CustomStringConvertible, Sendable {
     case missingOption(command: String, option: String, placeholder: String?)
     case missingArgument(command: String, placeholder: String)
     case unexpectedArgument(command: String, argument: String)
-    case relativePath(command: String, option: String, path: String)
     case invalidValue(command: String?, option: String, value: String, expected: String)
     case framesWithoutMachineOutput(command: String)
     case rateWithoutFrames(command: String)
@@ -71,9 +70,6 @@ enum CommandError: Error, Equatable, CustomStringConvertible, Sendable {
         case let .unexpectedArgument(command, argument):
             "\(command): unexpected argument \(quoted(argument))"
 
-        case let .relativePath(command, option, path):
-            "\(command): \(option) \(quoted(path)) is not an absolute path, and paths are absolute"
-
         case let .invalidValue(command, option, value, expected):
             "\(prefix(command))\(option) \(quoted(value)) is not \(expected)"
 
@@ -111,8 +107,7 @@ enum CommandError: Error, Equatable, CustomStringConvertible, Sendable {
             "\(path): the tool cannot be started: \(reason)"
 
         case let .unknownDocument(command, argument):
-            "\(command): the document \(quoted(argument)) is not an absolute path, <pack>/<name> or -, "
-                + "and paths are absolute"
+            "\(command): the document \(quoted(argument)) is not a path, <pack>/<name> or -"
 
         case let .unknownReference(command, reference):
             "\(command): \(reference)"

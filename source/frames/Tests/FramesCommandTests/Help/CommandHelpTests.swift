@@ -74,9 +74,10 @@ struct CommandHelpTests {
             command: "extract",
             placeholders: ExtractOptions.positionals.map(\.placeholder),
             rules: ExtractOptions.rules,
-            positionals: ["/abs/in.mov", "/abs/out"],
-            values: [:],
-            flags: []
+            positionals: ["/abs/in.mov"],
+            values: ["-o": "/abs/out"],
+            flags: [],
+            directory: WorkingDirectory("/work")
         )
         let transcode = ScannedArguments(
             command: "transcode",
@@ -84,7 +85,8 @@ struct CommandHelpTests {
             rules: TranscodeOptions.rules,
             positionals: ["/abs/in.mov"],
             values: ["-o": "/abs/out.mp4"],
-            flags: []
+            flags: [],
+            directory: WorkingDirectory("/work")
         )
 
         // When
@@ -93,15 +95,16 @@ struct CommandHelpTests {
             command: "extract",
             placeholders: ExtractOptions.positionals.map(\.placeholder),
             rules: ExtractOptions.rules,
-            positionals: ["/abs/in.mov", "/abs/out"],
-            values: ["--from": "0.5"],
-            flags: []
+            positionals: ["/abs/in.mov"],
+            values: ["-o": "/abs/out", "--from": "0.5"],
+            flags: [],
+            directory: WorkingDirectory("/work")
         )).range
         let quality = try TranscodeOptions(transcode).request.quality
 
         // Then
         #expect(range == .whole && fromOnly == .written(from: 0.5, to: nil, step: .seconds(1)))
-        #expect(ExtractRange.defaultStep == .seconds(1))
+        #expect(FrameSelection.defaultStep == .seconds(1))
         #expect(ExtractOptions.rules.contains { $0.name == "--step" && $0.help.hasSuffix("Default: 1.") })
         #expect(OptionRule.step.help.hasSuffix("Default: 1."))
         #expect(OptionRule.from.help.hasSuffix("Default: 0."))

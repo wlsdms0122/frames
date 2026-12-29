@@ -18,6 +18,7 @@ struct ScannedArguments: Equatable, Sendable {
     private let positionals: [String]
     private let values: [String: String]
     private let flags: Set<String>
+    private let directory: WorkingDirectory
 
     // MARK: - Initializer
     init(
@@ -26,7 +27,8 @@ struct ScannedArguments: Equatable, Sendable {
         rules: [OptionRule],
         positionals: [String],
         values: [String: String],
-        flags: Set<String>
+        flags: Set<String>,
+        directory: WorkingDirectory
     ) {
         self.command = command
         self.placeholders = placeholders
@@ -34,6 +36,7 @@ struct ScannedArguments: Equatable, Sendable {
         self.positionals = positionals
         self.values = values
         self.flags = flags
+        self.directory = directory
     }
 
     // MARK: - Public
@@ -51,12 +54,16 @@ struct ScannedArguments: Equatable, Sendable {
     }
 
     func requiredPositionalPath(at index: Int) throws -> String {
-        let path = try requiredPositional(at: index)
-        guard path.hasPrefix("/") else {
-            throw CommandError.relativePath(command: command, option: placeholders[index], path: path)
-        }
+        try absolutePath(try requiredPositional(at: index), of: placeholders[index])
+    }
 
-        return path
+    // A document or a medium: a pack template as `<pack>/<name>`, `-`, or an absolute path.
+    func requiredReference(at index: Int) throws -> String {
+        directory.reference(try requiredPositional(at: index))
+    }
+
+    func reference(at index: Int) -> String? {
+        positional(at: index).map(directory.reference)
     }
 
     func value(of option: String) -> String? {
@@ -78,14 +85,8 @@ struct ScannedArguments: Equatable, Sendable {
         return try requiredPath(of: option)
     }
 
-    // Paths are absolute, so a relative one stops rather than depend on where frames was run from.
     func requiredPath(of option: String) throws -> String {
-        let path = try requiredValue(of: option)
-        guard path.hasPrefix("/") else {
-            throw CommandError.relativePath(command: command, option: option, path: path)
-        }
-
-        return path
+        try absolutePath(try requiredValue(of: option), of: option)
     }
 
     func isSet(_ flag: String) -> Bool {
@@ -169,20 +170,56 @@ struct ScannedArguments: Equatable, Sendable {
         return choice
     }
 
-    // The range `--from`, `--to` and `--step` give, a step of a second when `--step` is not given.
-    func frameRange() throws -> FrameRange {
-        FrameRange(
+    // `x,y,w,h`, its width and height above 0.
+    func rectangle(of option: String) throws -> Rectangle? {
+        guard let value = values[option] else { return nil }
+        let numbers = value.split(separator: ",", omittingEmptySubsequences: false).compactMap { number(String($0)) }
+        guard
+            numbers.count == 4,
+            value.filter({ $0 == "," }).count == 3,
+            numbers[2] > 0,
+            numbers[3] > 0
+        else {
+            throw invalidValue(of: option, value, expected: "x,y,w,h with a width and a height above 0")
+        }
+
+        return Rectangle(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3])
+    }
+
+    // The frames `--from`, `--to` and `--step` give.
+    func frameSelection() throws -> FrameSelection {
+        FrameSelection(
             from: try time(of: "--from"),
             to: try time(of: "--to"),
-            step: try time(of: "--step") ?? 1
+            step: try frameStep(of: "--step")
         )
     }
 
     // MARK: - Private
+    private func absolutePath(
+        _ path: String,
+        of option: String
+    ) throws -> String {
+        guard !path.isEmpty else { throw invalidValue(of: option, path, expected: "a path") }
+
+        return directory.path(path)
+    }
+
     private func number(_ text: String) -> Double? {
         guard let number = Double(text), number.isFinite else { return nil }
 
         return number
+    }
+
+    // A number of seconds, or the word `frame`.
+    private func frameStep(of option: String) throws -> FrameStep? {
+        guard let value = values[option] else { return nil }
+        guard value != "frame" else { return .frame }
+        guard let seconds = number(value) else {
+            throw invalidValue(of: option, value, expected: "a number of seconds or frame")
+        }
+
+        return .seconds(seconds)
     }
 
     private func invalidValue(

@@ -8,7 +8,7 @@
 import Foundation
 import ToolSupport
 
-// The pictures of frames side by side, in time order, read from one run of `extract -` as each is asked for, while
+// The pictures of frames side by side, in time order, read from one run of `extract -o -` as each is asked for, while
 // extract waits on the pipe to write the next. Each picture is checked to be of the frame probe gives at its time, so
 // a quad lies in the pixels of the frame it is reported on. Let go of, it closes the stream and waits for extract,
 // where a tracker that lost the target leaves pictures unread.
@@ -23,7 +23,7 @@ final class FramePictureStream: PictureWalk {
     private var position = 0
 
     // MARK: - Initializer
-    // `process` is the `extract -` whose stream holds the pictures of the frames at `times`.
+    // `process` is the `extract -o -` whose stream holds the pictures of the frames at `times`.
     init(
         process: FramesProcess,
         times: [Double]

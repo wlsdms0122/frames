@@ -12,7 +12,7 @@ struct OptionRule: Equatable, Sendable {
     static let arguments = OptionRule(
         "--args",
         value: "<args.json>",
-        help: "The arguments of a template, a JSON file as an absolute path."
+        help: "The arguments of a template, a JSON file."
     )
     static let json = OptionRule("--json", help: "Prints the machine output, one JSON object.")
     static let page = OptionRule(
@@ -34,8 +34,9 @@ struct OptionRule: Equatable, Sendable {
     )
     static let step = OptionRule(
         "--step",
-        value: "<s>",
-        help: "The seconds between frames, at least a microsecond. Default: 1."
+        value: "<s> | frame",
+        help: "The seconds between frames, at least a microsecond, each the frame shown at its time, or frame for every "
+            + "frame whose own time lies in the range, once. Default: 1."
     )
 
     let name: String

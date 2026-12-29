@@ -11,7 +11,7 @@
 // (FRAMES-26 Analysis pictures): SDR sRGB, each channel from 0 to 1, read in `colorSpace` where one is
 // written. `platform` reads working values by the platform's own colour management at relative intent into
 // `colorSpace`, then by that space's formulas: the one reading of a picture no fixed formula converts, which
-// `transcode` makes (FRAMES-23).
+// `transcode` makes (FRAMES-32).
 package enum PictureReading: Equatable, Sendable {
     case working(colorSpace: ColorSpace?, targetPeak: Double?)
     case analysis(colorSpace: ColorSpace?)

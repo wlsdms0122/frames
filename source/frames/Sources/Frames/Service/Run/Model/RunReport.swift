@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// The report of a run of `render` (FRAMES-23 Runs). `stages` holds every stage: those the render loop timed, the
+// The report of a run of `render` (FRAMES-32 Runs). `stages` holds every stage: those the render loop timed, the
 // decoder's and the encoder's, each summed over the threads that ran it. `readAhead` is the part of `decode` and
 // `workingConversion` the decoder ran on threads of its own reading ahead. `waitingOnEncoder` and `waitingOnDecoder`
 // are the render's thread's time in the encoder and waiting on the decoder's reading ahead, and `other` the rest of

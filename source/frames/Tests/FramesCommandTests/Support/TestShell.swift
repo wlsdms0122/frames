@@ -51,7 +51,7 @@ final class TestShell {
         recorder.standardError
     }
 
-    // Where `extract -` writes its stream, the null device unless a test gives its own descriptor.
+    // Where `extract -o -` writes its stream, the null device unless a test gives its own descriptor.
     var streamDescriptor: Int32 {
         get { recorder.streamDescriptor }
         set { recorder.streamDescriptor = newValue }
@@ -66,7 +66,8 @@ final class TestShell {
     }
 
     // MARK: - Public
-    // `variables` are added to the environment, which holds `FRAMES_HOME` and a `PATH` of the system tools.
+    // `variables` are added to the environment, which holds `FRAMES_HOME` and a `PATH` of the system tools, and
+    // frames runs in `directory`.
     @discardableResult
     func run(
         _ arguments: [String],
@@ -77,6 +78,7 @@ final class TestShell {
             variables: ["FRAMES_HOME": home.path, "PATH": "/usr/bin:/bin"].merging(variables) { _, given in given },
             executable: executable,
             shippedPacks: shipped,
+            directory: directory.file("."),
             standardInput: { Data(input.utf8) }
         )
 

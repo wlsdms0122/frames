@@ -26,7 +26,7 @@ struct ThemeOptions: CommandOptions, Equatable {
     static let positionals = [
         PositionalRule(
             "<document.json>",
-            help: "A document or a template, whose theme is printed: an absolute path, a pack template <pack>/<name>, "
+            help: "A document or a template, whose theme is printed: a path, a pack template <pack>/<name>, "
                 + "or - for standard input. Default: none, for the base theme."
         )
     ]
@@ -42,8 +42,8 @@ struct ThemeOptions: CommandOptions, Equatable {
         self.arguments = try arguments.path(of: "--args")
         self.printsFaces = arguments.isSet("--faces")
         self.document = self.nested == nil && self.arguments == nil
-            ? arguments.positional(at: 0)
-            : try arguments.requiredPositional(at: 0)
+            ? arguments.reference(at: 0)
+            : try arguments.requiredReference(at: 0)
     }
 
     // MARK: - Public

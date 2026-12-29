@@ -12,7 +12,7 @@ import Testing
 @Suite("ArgumentScanner Tests")
 struct ArgumentScannerTests {
     // MARK: - Property
-    private let sut = ArgumentScanner(command: "render", rules: RenderOptions.rules, positionals: RenderOptions.positionals)
+    private let sut = ArgumentScanner(command: "render", rules: RenderOptions.rules, positionals: RenderOptions.positionals, directory: WorkingDirectory("/work"))
 
     // MARK: - Initializer
     // MARK: - Test
@@ -42,7 +42,7 @@ struct ArgumentScannerTests {
     @Test("a flag is set only when it is given")
     func scansFlag() throws {
         // Given
-        let sut = ArgumentScanner(command: "timeline", rules: TimelineOptions.rules, positionals: TimelineOptions.positionals)
+        let sut = ArgumentScanner(command: "timeline", rules: TimelineOptions.rules, positionals: TimelineOptions.positionals, directory: WorkingDirectory("/work"))
 
         // When
         let machine = try TimelineOptions(sut.scan(["/abs/doc.json", "--json"]))
@@ -71,15 +71,7 @@ struct ArgumentScannerTests {
             (["/abs/doc.json", "/abs/other.json", "-o", "/abs/a.mov"], #"render: unexpected argument "/abs/other.json""#),
             (["/abs/doc.json"], "render: missing -o <out.mov | out.mp4 | out.png>"),
             (["-o", "/abs/a.mov"], "render: missing <document.json>"),
-            (["/abs/doc.json", "-o", "out.mov"], #"render: -o "out.mov" is not an absolute path, and paths are absolute"#),
-            (
-                ["/abs/doc.json", "-o", "/abs/a.mov", "--deliver", "out.mp4"],
-                #"render: --deliver "out.mp4" is not an absolute path, and paths are absolute"#
-            ),
-            (
-                ["/abs/doc.json", "-o", "/abs/a.mov", "--args", "args.json"],
-                #"render: --args "args.json" is not an absolute path, and paths are absolute"#
-            )
+            (["/abs/doc.json", "-o", ""], #"render: -o "" is not a path"#)
         ]
     )
     func stopsOnBadArguments(
@@ -91,10 +83,23 @@ struct ArgumentScannerTests {
         #expect(error?.description == message)
     }
 
+    @Test("a relative path is taken from the directory frames runs in, and an absolute one stays as it is")
+    func takesRelativePaths() throws {
+        // Given
+        let arguments = ["edit.json", "-o", "out/a.mov", "--deliver", "./a.mp4", "--args", "../args.json", "--report", "/abs/r.json"]
+
+        // When
+        let options = try RenderOptions(sut.scan(arguments))
+
+        // Then
+        #expect(options.document == "/work/edit.json" && options.output == "/work/out/a.mov")
+        #expect(options.delivery == "/work/a.mp4" && options.arguments == "/args.json" && options.report == "/abs/r.json")
+    }
+
     @Test("a command that takes no options says so when it is given one")
     func stopsOnOptionOfCommandWithoutOptions() {
         // Given
-        let sut = ArgumentScanner(command: "packs", rules: PacksOptions.rules, positionals: PacksOptions.positionals)
+        let sut = ArgumentScanner(command: "packs", rules: PacksOptions.rules, positionals: PacksOptions.positionals, directory: WorkingDirectory("/work"))
 
         // When, Then
         let error = #expect(throws: CommandError.self) { try sut.scan(["--json"]) }

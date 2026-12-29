@@ -36,7 +36,7 @@ struct ImageSequenceCommandTests {
         let sheet = sut.directory.file("sheet.png")
 
         // When
-        let extractCode = sut.run(["extract", directory, output, "--fps", "4", "--step", "0.25"])
+        let extractCode = sut.run(["extract", directory, "-o", output, "--fps", "4", "--step", "0.25"])
         let extracted = sut.standardOutput
         let sheetCode = sut.run(["sheet", directory, "-o", sheet, "--fps", "2", "--step", "0.5"])
 
@@ -57,7 +57,7 @@ struct ImageSequenceCommandTests {
 
         // When
         let code = sut.run([
-            "extract", directory, output, "--fps", "4", "--step", "frame", "--color-space", "rec709", "--json"
+            "extract", directory, "-o", output, "--fps", "4", "--step", "frame", "--color-space", "rec709", "--json"
         ])
 
         // Then
@@ -77,7 +77,7 @@ struct ImageSequenceCommandTests {
         let directory = try imageSequence()
 
         // When
-        let code = sut.run(["extract", directory, sut.directory.file("out"), "--fps", "2", "--to", "2"])
+        let code = sut.run(["extract", directory, "-o", sut.directory.file("out"), "--fps", "2", "--to", "2"])
 
         // Then
         #expect(code == 1)
@@ -89,7 +89,7 @@ struct ImageSequenceCommandTests {
         // Given
         let directory = try imageSequence()
         let options = switch command {
-        case "extract": [sut.directory.file("out")]
+        case "extract": ["-o", sut.directory.file("out")]
         case "sheet": ["-o", sut.directory.file("sheet.png")]
         case "probe": ["--frames", "--json"]
         default: [String]()
@@ -114,7 +114,7 @@ struct ImageSequenceCommandTests {
         let document = try sut.write(##"{ "kind": "sequence", "storyline": [ { "kind": "solid", "color": "#000000", "duration": 1 } ] }"##, named: "doc.json")
 
         // When
-        let fileCode = sut.run(["extract", image, sut.directory.file("out"), "--fps", "2"])
+        let fileCode = sut.run(["extract", image, "-o", sut.directory.file("out"), "--fps", "2"])
         let fileError = sut.standardError
         let documentCode = sut.run(["sheet", document, "-o", sut.directory.file("sheet.png"), "--fps", "2"])
 

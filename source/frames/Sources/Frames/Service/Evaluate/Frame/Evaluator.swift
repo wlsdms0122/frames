@@ -70,7 +70,7 @@ package struct Evaluator: Sendable {
     }
 
     // The list the frame at `time` has without motion blur, every value at `time`, which `evaluate` and `locate`
-    // report (FRAMES-23).
+    // report (FRAMES-32).
     package func displayListWithoutMotionBlur(
         of sequence: ResolvedSequence,
         at time: Double

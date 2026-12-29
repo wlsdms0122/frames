@@ -530,7 +530,7 @@ package struct TimelineReporter: Sendable {
     }
 
     // The media time an entry gives where its time map gives `mediaTime`: the pinned time of the frame shown there, the
-    // one `evaluate` names (FRAMES-23), 0 for a still, which has one picture, and `mediaTime` itself for a nested
+    // one `evaluate` names (FRAMES-32), 0 for a still, which has one picture, and `mediaTime` itself for a nested
     // sequence, which picks no frame of its own, and for sound, which has no frames.
     private func shownTime(
         of media: MediaPlan,

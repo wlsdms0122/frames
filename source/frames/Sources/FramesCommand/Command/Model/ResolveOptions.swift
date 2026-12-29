@@ -19,7 +19,7 @@ struct ResolveOptions: CommandOptions, Equatable {
 
     // MARK: - Initializer
     init(_ arguments: ScannedArguments) throws {
-        self.document = try arguments.requiredPositional(at: 0)
+        self.document = try arguments.requiredReference(at: 0)
         self.output = try arguments.requiredPath(of: "-o")
         self.arguments = try arguments.path(of: "--args")
     }

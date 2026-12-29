@@ -30,7 +30,7 @@ package struct MediaColorConversion: Sendable {
         color == .space(.srgb)
     }
 
-    // The form a run's report and `probe` name the conversion by (FRAMES-23 Runs).
+    // The form a run's report and `probe` name the conversion by (FRAMES-32 Runs).
     package var workingConversion: WorkingConversion {
         switch form {
         case let .space(conversion):

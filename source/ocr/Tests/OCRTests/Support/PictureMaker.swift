@@ -115,7 +115,7 @@ struct PictureMaker {
         return read
     }
 
-    // The picture of `premultiplied` pixels as a PAM image of the picture stream `extract -` writes, under its header
+    // The picture of `premultiplied` pixels as a PAM image of the picture stream `extract -o -` writes, under its header
     // with `time` and `scale`, its colour c of alpha a made straight as c × 255 / a rounded to the nearest whole
     // number, halves up, and 0 where a is 0.
     func pam(

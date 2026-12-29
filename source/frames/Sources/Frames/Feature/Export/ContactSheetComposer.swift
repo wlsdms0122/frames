@@ -29,9 +29,11 @@ struct ContactSheetComposer: Sendable {
     }
 
     // MARK: - Public
-    // `size` is every frame as drawn, in the sheet's pixels, and `face` is the face the labels are set in.
+    // `crop` is the region of every frame a cell shows, in the frame's pixels, the whole of it where nil, `size` is that
+    // region as drawn, in the sheet's pixels, and `face` is the face the labels are set in.
     func sheet(
         of cells: [ContactSheetCell],
+        crop: Rectangle? = nil,
         size: Size,
         columns: Int,
         face: FontFace
@@ -63,7 +65,7 @@ struct ContactSheetComposer: Sendable {
                 width: size.width,
                 height: size.height
             )
-            let item = PictureItem(source: cells[index].picture, rectangle: nil, destination: picture)
+            let item = PictureItem(source: cells[index].picture, rectangle: crop, destination: picture)
 
             return [DisplayItem(content: .picture(item)), try labelItem(layouts[index], at: origin)]
         }

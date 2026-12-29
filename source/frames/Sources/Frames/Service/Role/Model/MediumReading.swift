@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// How a decoder read the pictures of one medium by one conversion over a run (FRAMES-23 Runs): the medium's pinned
+// How a decoder read the pictures of one medium by one conversion over a run (FRAMES-32 Runs): the medium's pinned
 // path, the directory of an image sequence, and its page, nil for a medium that is no page of a PDF; the conversion to
 // working values and the processor it ran on; how the decoder is given a picture's stored values, `<bits>-bit <integer | float> <channels>`; the
 // pictures it gave and decoded; and the times it opened a reader on the medium again after its first.

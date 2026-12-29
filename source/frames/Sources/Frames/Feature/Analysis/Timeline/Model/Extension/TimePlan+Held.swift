@@ -6,7 +6,7 @@
 //
 
 // Where a planned clip's parent is not shown, so the transform the clip takes from it holds (FRAMES-10), which
-// `timeline` reports as `held` (FRAMES-23). A clip is shown over its visible window outside its uncovered ranges and
+// `timeline` reports as `held` (FRAMES-32). A clip is shown over its visible window outside its uncovered ranges and
 // where its own parent is shown, and a storyline clip over its drawn range, at whose edges its transform holds.
 extension TimePlan {
     // MARK: - Property

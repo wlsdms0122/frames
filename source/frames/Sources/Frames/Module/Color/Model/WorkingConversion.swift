@@ -6,7 +6,7 @@
 //
 
 // The form of FRAMES-26 Media by which a decoder takes a picture's stored values to working values, as a run's report
-// and `probe` name it (FRAMES-23 Runs): `identity` for `srgb`, whose stored values are working values, which machine
+// and `probe` name it (FRAMES-32 Runs): `identity` for `srgb`, whose stored values are working values, which machine
 // output names `none`; a space of the table by its formulas; a video tagged outside the table by H.273's transfer and
 // primaries matrix, or by PQ or HLG on primaries other than BT.2020; and an image by a matrix and tone-curve ICC
 // profile that describes no space of the table. `MediaColorConversion` decides which form converts a colour.

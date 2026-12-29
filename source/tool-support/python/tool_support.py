@@ -298,14 +298,16 @@ def parse(arguments, usage, names):
         document = argument
         index += 1
     if document is None:
-        raise Stop("a document is needed, as an absolute path or -")
-    if document != "-" and not document.startswith("/"):
-        raise Stop(f"<document.json> {quoted(document)} is not an absolute path, and paths are absolute")
-    if report is not None and not report.startswith("/"):
-        raise Stop(f"--report {quoted(report)} is not an absolute path, and paths are absolute")
+        raise Stop("a document is needed, as a path or -")
+    if not document:
+        raise Stop('<document.json> "" is not a path')
+    if document != "-":
+        document = os.path.abspath(document)
+    if report is not None:
+        report = os.path.abspath(report)
     if report is not None and not report.lower().endswith(".json"):
         raise Stop(f"--report {quoted(report)}: a report is written to a .json file")
-    if report is not None and os.path.abspath(report) == os.path.abspath(document):
+    if report is not None and report == document:
         raise Stop(f"--report {quoted(report)}: the report would be written over the document")
     return options, values, document, report
 

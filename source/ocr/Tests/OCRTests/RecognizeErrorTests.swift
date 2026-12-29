@@ -25,9 +25,9 @@ struct RecognizeErrorTests {
              "frames probe --json printed no machine output this tool reads: line 1, column 1: unexpected end of "
                 + "input"),
             (FramesError.malformedStream(reason: "a picture without its # time"),
-             "frames extract - wrote no picture stream this tool reads: a picture without its # time"),
+             "frames extract -o - wrote no picture stream this tool reads: a picture without its # time"),
             (FramesError.unreadableStream(reason: "Bad file descriptor"),
-             "frames extract - wrote no picture stream this tool reads: its standard output cannot be read: Bad file "
+             "frames extract -o - wrote no picture stream this tool reads: its standard output cannot be read: Bad file "
                 + "descriptor")
         ]
     )

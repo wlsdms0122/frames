@@ -10,7 +10,7 @@
 // carried through the picture's source rect, destination and transform and cut by its mask, reveal and destination, so
 // they cover only what the picture shows. A picture with a corner pin shows its whole list and carries it on from its
 // destination to its corner pin by their homography, each shape cut to the part in front of its horizon first
-// (FRAMES-20, FRAMES-23). An item's transform is P_n R_n ... P_1 R_1 T of FRAMES-23, the affine maps of the pictures
+// (FRAMES-20, FRAMES-32). An item's transform is P_n R_n ... P_1 R_1 T of FRAMES-32, the affine maps of the pictures
 // that hold it with their corner pins left out, and the corner pins it reports finish that map.
 // What an item covers follows its shape in convex pieces: a picture's destination, a path's geometry with its stroke
 // and arrowheads, what a glyphs item draws, and an adjustment's list frame, each cut to the region its masks bound

@@ -236,16 +236,6 @@ struct InstallCommandTests {
         #expect(try FileManager.default.contentsOfDirectory(atPath: sut.installed.path).isEmpty)
     }
 
-    @Test("install takes the directory as an absolute path")
-    func stopsOnRelativePath() throws {
-        // When
-        let code = sut.run(["install", "packs/house"])
-
-        // Then
-        #expect(code == 1)
-        #expect(sut.standardError.hasPrefix("frames: install: "))
-    }
-
     // MARK: - Private
     // Makes every directory under `directory` writable again, so the temporary directory can be removed.
     private func unlock(_ directory: URL) {

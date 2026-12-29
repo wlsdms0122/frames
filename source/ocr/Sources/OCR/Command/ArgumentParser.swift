@@ -5,6 +5,8 @@
 //  Created by JSilver on 11/28/26.
 //
 
+import Foundation
+
 // Reads the command line of `ocr/recognize`. An option takes the argument after it as its value, `--json` and
 // `--help` take none, and the one argument that is no option is the medium. frames' global options are taken wherever
 // they stand, each with its value, and kept for the frames commands the tool runs.
@@ -12,7 +14,7 @@ struct ArgumentParser: Sendable {
     // MARK: - Property
     static let mediaPlaceholder = "<image | pdf | video | image sequence>"
     static let globalOptions = [
-        "--theme": "<pack/name | /abs/theme.json>",
+        "--theme": "<pack/name | theme.json>",
         "--decoder": "<name>",
         "--renderer": "<name>",
         "--mixer": "<name>",
@@ -98,12 +100,12 @@ struct ArgumentParser: Sendable {
         if positionals.count > 1 {
             throw RecognizeError.unexpectedArgument(argument: positionals[1])
         }
-        guard media.hasPrefix("/") else {
-            throw RecognizeError.relativePath(placeholder: Self.mediaPlaceholder, path: media)
+        guard !media.isEmpty else {
+            throw RecognizeError.emptyPath(placeholder: Self.mediaPlaceholder)
         }
 
         return RecognizeOptions(
-            media: media,
+            media: media.hasPrefix("/") ? media : URL(fileURLWithPath: media).standardizedFileURL.path,
             fps: try positiveNumber(of: "--fps", in: values),
             page: try page(in: values),
             selection: try selection(in: values),

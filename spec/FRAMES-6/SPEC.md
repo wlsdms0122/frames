@@ -22,7 +22,7 @@ Every document is a JSON object with a `kind`. `kind` is required and its only v
 
 ### Stills
 
-A still result is a sequence rendered as one frame. `render` with a `.png` output writes the frame at `--at <t>` in sequence seconds, default 0 ([FRAMES-23](../FRAMES-23/SPEC.md)). Any sequence gives a still. A sequence made to be one is, for example, a single still storyline clip with clips connected to it.
+A still result is a sequence rendered as one frame. `render` with a `.png` output writes the frame at `--at <t>` in sequence seconds, default 0 ([FRAMES-32](../FRAMES-32/SPEC.md)). Any sequence gives a still. A sequence made to be one is, for example, a single still storyline clip with clips connected to it.
 
 A still is edited as a sequence of still clips, with the keys a video uses:
 
@@ -90,7 +90,7 @@ The frame is the bounding box of what is measured, plus the margin:
 
 ## Interactions
 
-A document's keys are [FRAMES-7](../FRAMES-7/SPEC.md), its format and storyline [FRAMES-9](../FRAMES-9/SPEC.md). A document as media is [FRAMES-3](../FRAMES-3/SPEC.md). `render`, `--at` and `still` are [FRAMES-23](../FRAMES-23/SPEC.md). Templates are [FRAMES-17](../FRAMES-17/SPEC.md). The length scale and placement are [FRAMES-1](../FRAMES-1/SPEC.md), clip areas [FRAMES-2](../FRAMES-2/SPEC.md), parents [FRAMES-10](../FRAMES-10/SPEC.md). Clip boxes are [FRAMES-11](../FRAMES-11/SPEC.md), text boxes [FRAMES-5](../FRAMES-5/SPEC.md).
+A document's keys are [FRAMES-7](../FRAMES-7/SPEC.md), its format and storyline [FRAMES-9](../FRAMES-9/SPEC.md). A document as media is [FRAMES-3](../FRAMES-3/SPEC.md). `render`, `--at` and `still` are [FRAMES-32](../FRAMES-32/SPEC.md). Templates are [FRAMES-17](../FRAMES-17/SPEC.md). The length scale and placement are [FRAMES-1](../FRAMES-1/SPEC.md), clip areas [FRAMES-2](../FRAMES-2/SPEC.md), parents [FRAMES-10](../FRAMES-10/SPEC.md). Clip boxes are [FRAMES-11](../FRAMES-11/SPEC.md), text boxes [FRAMES-5](../FRAMES-5/SPEC.md).
 
 ## Alternatives considered
 

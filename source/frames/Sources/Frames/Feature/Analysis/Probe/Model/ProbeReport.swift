@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/17/26.
 //
 
-// What `probe` prints about a medium (FRAMES-23): its kind (`image`, `page`, `video`, `audio` or `imageSequence`), its
+// What `probe` prints about a medium (FRAMES-32): its kind (`image`, `page`, `video`, `audio` or `imageSequence`), its
 // picture's size, its duration and nominal frame rate, whether its picture carries alpha, its picture's colour facts,
 // its first sound track's format, and the page count of a PDF. A value the medium does not have is nil: the size and
 // colour of sound, the duration and rate of a still, the duration and rate of an image sequence, which the document's

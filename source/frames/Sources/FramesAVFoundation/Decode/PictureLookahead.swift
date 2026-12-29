@@ -26,7 +26,7 @@ import os
 // play and reading lets go of the frames read ahead for them that it does not name. Once a frame is rendered, the
 // frames read ahead for it that it did not ask are let go of, and the plays the decoder keeps no longer are over and
 // their entries dropped (FRAMES-21 Rules). The time callers wait on a frame being read ahead is kept as
-// `waitingSeconds` (FRAMES-23 Runs).
+// `waitingSeconds` (FRAMES-32 Runs).
 final class PictureLookahead: Sendable {
     // The frames being read ahead and not yet given or let go of, the frame each play's reads ahead reach its reader
     // with last, which the next read ahead of the play and a read of it where it is asked wait for, and the frames

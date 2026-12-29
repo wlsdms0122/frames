@@ -14,7 +14,7 @@ enum RecognizeError: Error, Equatable, CustomStringConvertible, Sendable {
     case repeatedOption(option: String)
     case missingArgument(placeholder: String)
     case unexpectedArgument(argument: String)
-    case relativePath(placeholder: String, path: String)
+    case emptyPath(placeholder: String)
     case invalidValue(option: String, value: String, expected: String)
     case exclusiveOptions(option: String, other: String)
     case missingOption(option: String, placeholder: String)
@@ -57,8 +57,8 @@ enum RecognizeError: Error, Equatable, CustomStringConvertible, Sendable {
         case let .unexpectedArgument(argument):
             "unexpected argument \(quoted(argument))"
 
-        case let .relativePath(placeholder, path):
-            "\(placeholder) \(quoted(path)) is not an absolute path, and paths are absolute"
+        case let .emptyPath(placeholder):
+            "\(placeholder) \"\" is not a path"
 
         case let .invalidValue(option, value, expected):
             "\(option) \(quoted(value)) is not \(expected)"
@@ -120,7 +120,7 @@ enum RecognizeError: Error, Equatable, CustomStringConvertible, Sendable {
             "frames \(command) --json printed no machine output this tool reads: \(reason)"
 
         case let .unreadableStream(reason):
-            "frames extract - wrote no picture stream this tool reads: \(reason)"
+            "frames extract -o - wrote no picture stream this tool reads: \(reason)"
 
         case let .pictureCount(file, asked, written):
             "frames extract wrote \(written) \(written == 1 ? "picture" : "pictures") of \(quoted(file)) for the "

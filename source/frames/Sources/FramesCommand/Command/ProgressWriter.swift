@@ -8,7 +8,7 @@
 import Frames
 
 // Writes a run's progress on standard error in its format: for the first frame drawn a second or more after the last
-// line, or after the run began, and for the last frame always (FRAMES-23 Runs). Used from one thread.
+// line, or after the run began, and for the last frame always (FRAMES-32 Runs). Used from one thread.
 final class ProgressWriter {
     // MARK: - Property
     private static let interval: Double = 1

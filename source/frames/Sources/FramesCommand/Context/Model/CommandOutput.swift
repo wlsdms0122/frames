@@ -8,7 +8,7 @@
 import Foundation
 
 // Where a command writes: what it reports on standard output, why it stopped on standard error, and the descriptor
-// `extract -` writes its stream of pictures to, standard output's own.
+// `extract -o -` writes its stream of pictures to, standard output's own.
 package struct CommandOutput: Sendable {
     // MARK: - Property
     package static let standard = CommandOutput(

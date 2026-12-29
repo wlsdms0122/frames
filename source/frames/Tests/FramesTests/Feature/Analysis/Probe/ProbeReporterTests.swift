@@ -21,7 +21,7 @@ struct ProbeReporterTests {
 
     // MARK: - Initializer
     // MARK: - Test
-    @Test("the machine output is the probe object FRAMES-23 gives, the duration to the microsecond, with colour facts")
+    @Test("the machine output is the probe object FRAMES-32 gives, the duration to the microsecond, with colour facts")
     func writesMachineOutput() throws {
         // Given
         let facts = MediaFactTable(files: [
