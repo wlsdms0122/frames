@@ -29,7 +29,8 @@ struct CommandArgumentTests {
         ),
         (["sheet", "/abs/doc.json"], "sheet: missing -o <out.png>"),
         (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--cols", "two"], #"sheet: --cols "two" is not a whole number"#),
-        (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--step", "inf"], #"sheet: --step "inf" is not a number of seconds"#),
+        (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--step", "inf"], #"sheet: --step "inf" is not a number of seconds or frame"#),
+        (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--max", "1.5"], #"sheet: --max "1.5" is not a whole number"#),
         (["extract", "/abs/clip.mov"], "extract: missing <outdir | ->"),
         (
             ["extract", "/abs/clip.mov", "-", "--json"],

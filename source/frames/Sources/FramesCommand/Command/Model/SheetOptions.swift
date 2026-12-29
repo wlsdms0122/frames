@@ -21,6 +21,12 @@ struct SheetOptions: CommandOptions, Equatable {
             "--cols",
             value: "<n>",
             help: "The number of columns, or one per frame when there are fewer frames. Default: \(defaultColumns)."
+        ),
+        OptionRule(
+            "--max",
+            value: "<px>",
+            help: "The most pixels a frame's longer side has on the sheet. A smaller frame is not enlarged. "
+                + "Default: \(FrameExporter.defaultCellSide)."
         )
     ]
     static let positionals = [PositionalRule.frameSource]
@@ -28,7 +34,8 @@ struct SheetOptions: CommandOptions, Equatable {
     let source: String
     let fps: Double?
     let output: String
-    let range: FrameRange
+    let range: FrameSelection
+    let maximumSide: Int
     let columns: Int
 
     // MARK: - Initializer
@@ -36,7 +43,8 @@ struct SheetOptions: CommandOptions, Equatable {
         self.source = try arguments.requiredReference(at: 0)
         self.fps = try arguments.positiveNumber(of: "--fps")
         self.output = try arguments.requiredPath(of: "-o")
-        self.range = try arguments.frameRange()
+        self.range = try arguments.frameSelection()
+        self.maximumSide = try arguments.integer(of: "--max") ?? FrameExporter.defaultCellSide
         self.columns = try arguments.integer(of: "--cols") ?? Self.defaultColumns
     }
 

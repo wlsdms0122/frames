@@ -170,12 +170,12 @@ struct ScannedArguments: Equatable, Sendable {
         return choice
     }
 
-    // The range `--from`, `--to` and `--step` give, a step of a second when `--step` is not given.
-    func frameRange() throws -> FrameRange {
-        FrameRange(
+    // The frames `--from`, `--to` and `--step` give.
+    func frameSelection() throws -> FrameSelection {
+        FrameSelection(
             from: try time(of: "--from"),
             to: try time(of: "--to"),
-            step: try time(of: "--step") ?? 1
+            step: try frameStep(of: "--step")
         )
     }
 
@@ -193,6 +193,17 @@ struct ScannedArguments: Equatable, Sendable {
         guard let number = Double(text), number.isFinite else { return nil }
 
         return number
+    }
+
+    // A number of seconds, or the word `frame`.
+    private func frameStep(of option: String) throws -> FrameStep? {
+        guard let value = values[option] else { return nil }
+        guard value != "frame" else { return .frame }
+        guard let seconds = number(value) else {
+            throw invalidValue(of: option, value, expected: "a number of seconds or frame")
+        }
+
+        return .seconds(seconds)
     }
 
     private func invalidValue(

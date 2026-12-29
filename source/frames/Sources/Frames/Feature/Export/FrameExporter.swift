@@ -18,8 +18,9 @@ import Foundation
 // a label lies on the analysis picture of its frame.
 package struct FrameExporter: Sendable {
     // MARK: - Property
-    // The longest side of a sheet's cell, so a sheet of many frames stays a picture one can open and read.
-    private static let cellSide = 480.0
+    // The longest side of a sheet's cell where `--max` gives none, so a sheet of many frames stays a picture one can
+    // open and read.
+    package static let defaultCellSide = 480
 
     private let decoder: any MediaDecoder
     private let renderer: any Renderer
@@ -102,22 +103,30 @@ package struct FrameExporter: Sendable {
     // enlarged, labelled in `labelFace`.
     package func sheet(
         _ source: FrameSource,
-        range: FrameRange,
+        range: FrameSelection,
+        maximumSide: Int = defaultCellSide,
         columns: Int,
         labelFace: FontFace,
         to output: String
     ) throws {
         try checkOutput(output)
         guard columns > 0 else { throw ExportError.nonPositiveColumns(columns) }
+        guard maximumSide > 0 else { throw ExportError.nonPositiveMaximumSide(maximumSide) }
 
         let frames = try frames(of: source, range: range)
-        let size = frames.size
-        let scale = min(Self.cellSide / max(size.width, size.height), 1)
+        let scale = min(Double(maximumSide) / max(frames.size.width, frames.size.height), 1)
         let cell = Size(
-            width: max((size.width * scale).rounded(), 1),
-            height: max((size.height * scale).rounded(), 1)
+            width: max((frames.size.width * scale).rounded(), 1),
+            height: max((frames.size.height * scale).rounded(), 1)
         )
-        try draw(frames, in: self.output(of: source), size: cell, columns: columns, labelFace: labelFace, to: output)
+        try draw(
+            frames,
+            in: self.output(of: source),
+            size: cell,
+            columns: columns,
+            labelFace: labelFace,
+            to: output
+        )
     }
 
     // The frames `range` gives at full size and without labels, as `0000.png`, `0001.png` and on in time order in
@@ -274,9 +283,11 @@ package struct FrameExporter: Sendable {
         try encoder.writeAnalysisPicture(of: try renderer.frame(of: sheet).bitmap, in: ColorConversion(space: .srgb), to: output)
     }
 
+    // The frames a sheet shows of `source` over `range`: at a step in seconds each under the time asked, and with
+    // `--step frame` each under its own.
     private func frames(
         of source: FrameSource,
-        range: FrameRange
+        range: FrameSelection
     ) throws -> SampledFrames {
         switch source {
         case let .medium(path, _):
@@ -291,13 +302,12 @@ package struct FrameExporter: Sendable {
             return try frames(
                 of: sequence.file,
                 size: probed.size,
-                times: try range.times(end: sequence.duration, kind: "image sequence")
+                range: range,
+                span: FrameSpan(end: sequence.duration, kind: "image sequence")
             )
 
         case let .document(sequence):
-            let times = try range.times(end: sequence.format.duration, kind: "sequence")
-
-            return try frames(of: sequence, at: times)
+            return try frames(of: sequence, at: try times(of: sequence.format, range: range))
         }
     }
 
@@ -319,17 +329,19 @@ package struct FrameExporter: Sendable {
     // The frames of a video file at media times.
     private func frames(
         ofVideo path: String,
-        range: FrameRange
+        range: FrameSelection
     ) throws -> SampledFrames {
         guard let medium = try mediaFacts.probedMedium(of: path) else { throw ExportError.missingMedia(path: path) }
         guard case let .media(.video(video)) = medium else {
             throw ExportError.notVideo(path: path, kind: medium.kind)
         }
 
-        let times = try range.times(end: video.duration, kind: "video")
-        let file = MediaFile(path: path, probed: .video(video))
-
-        return try frames(of: file, size: video.size, times: times)
+        return try frames(
+            of: MediaFile(path: path, probed: .video(video)),
+            size: video.size,
+            range: range,
+            span: FrameSpan(end: video.duration, kind: "video")
+        )
     }
 
     // The frames of a video or an image sequence shown at media times, as a storyline clip shows them, each read as an
@@ -337,8 +349,15 @@ package struct FrameExporter: Sendable {
     private func frames(
         of file: MediaFile,
         size: Size,
-        times: [Double]
+        range: FrameSelection,
+        span: FrameSpan
     ) throws -> SampledFrames {
+        let (from, to, step) = range.bounds
+        guard case let .seconds(seconds) = step else {
+            return try extractedFrames(of: file, size: size, range: range, span: span, colorSpace: nil)
+        }
+
+        let times = try FrameRange(from: from, to: to, step: seconds).times(end: span.end, kind: span.kind)
         try decoder.check(file, reading: .analysis(colorSpace: nil))
 
         let media = try PinnedMedia(file: file, hashes: hasher)
@@ -387,19 +406,26 @@ package struct FrameExporter: Sendable {
         case let .document(sequence):
             guard colorSpace == nil else { throw ExportError.colorSpaceOfDocument }
 
-            let format = sequence.format
-            let span = FrameSpan(end: format.duration, kind: "sequence")
-            let (from, to, step) = range.bounds
-            let times = switch step {
-            case let .seconds(seconds):
-                try FrameRange(from: from, to: to, step: seconds).times(end: span.end, kind: span.kind)
+            return (try frames(of: sequence, at: try times(of: sequence.format, range: range)), 1)
+        }
+    }
 
-            case .frame:
-                try frameIndices(among: (0..<format.frameCount).map(format.frameTime), from: from, to: to, span: span)
-                    .map(format.frameTime)
-            }
+    // The sequence times of a document's frames over `range`: the times a step in seconds gives, or with `--step frame`
+    // the time of every frame of the sequence in the range.
+    private func times(
+        of format: ResolvedFormat,
+        range: FrameSelection
+    ) throws -> [Double] {
+        let span = FrameSpan(end: format.duration, kind: "sequence")
+        let (from, to, step) = range.bounds
 
-            return (try frames(of: sequence, at: times), 1)
+        return switch step {
+        case let .seconds(seconds):
+            try FrameRange(from: from, to: to, step: seconds).times(end: span.end, kind: span.kind)
+
+        case .frame:
+            try frameIndices(among: (0..<format.frameCount).map(format.frameTime), from: from, to: to, span: span)
+                .map(format.frameTime)
         }
     }
 
@@ -482,7 +508,7 @@ package struct FrameExporter: Sendable {
     }
 
     // The indices of the times among `frameTimes` that lie in [from, to), measured to the microsecond, once `from` and
-    // `to` are checked against `span`, `to` its end where it is not given: the frames `--step frame` writes.
+    // `to` are checked against `span`, `to` its end where it is not given: the frames `--step frame` takes.
     private func frameIndices(
         among frameTimes: [Double],
         from: Double?,

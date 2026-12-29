@@ -104,7 +104,7 @@ struct FrameCommandTests {
         _ = try await movie(named: "clip.mov")
 
         // When
-        let code = sut.run(["sheet", "clip.mov", "-o", "./sheet.png"])
+        let code = sut.run(["sheet", "clip.mov", "-o", "./sheet.png", "--step", "frame", "--max", "64"])
 
         // Then
         #expect(code == 0)

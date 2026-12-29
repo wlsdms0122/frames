@@ -34,8 +34,9 @@ struct OptionRule: Equatable, Sendable {
     )
     static let step = OptionRule(
         "--step",
-        value: "<s>",
-        help: "The seconds between frames, at least a microsecond. Default: 1."
+        value: "<s> | frame",
+        help: "The seconds between frames, at least a microsecond, each the frame shown at its time, or frame for every "
+            + "frame whose own time lies in the range, once. Default: 1."
     )
 
     let name: String

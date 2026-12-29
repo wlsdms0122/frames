@@ -12,11 +12,12 @@ struct SheetCommand: Command {
     // MARK: - Property
     let name = "sheet"
     let synopsis = "<video | image sequence | document.json> -o <out.png> [--fps <rate>] [--from <t>] [--to <t>] "
-        + "[--step 1] "
-        + "[--cols \(SheetOptions.defaultColumns)]"
-    let summary = "Lays frames out in one PNG, each at most 480 pixels on its longer side and labelled with its "
-        + "time, left to right in columns, then top to bottom. A document gives its frames at sequence times "
-        + "as still draws them, and a video or an image sequence the frames shown at media times."
+        + "[--step 1|frame] "
+        + "[--cols \(SheetOptions.defaultColumns)] [--max \(FrameExporter.defaultCellSide)]"
+    let summary = "Lays frames out in one PNG, each labelled with its time and scaled down where its longer side "
+        + "is over --max, left to right in columns, then top to bottom. A document gives its frames at sequence times "
+        + "as still draws them, and a video or an image sequence the frames shown at media times, or with "
+        + "--step frame every frame once."
 
     // MARK: - Initializer
     init() { }
@@ -31,6 +32,7 @@ struct SheetCommand: Command {
         try context.exporter.sheet(
             source,
             range: options.range,
+            maximumSide: options.maximumSide,
             columns: options.columns,
             labelFace: try context.labelFace(),
             to: options.output

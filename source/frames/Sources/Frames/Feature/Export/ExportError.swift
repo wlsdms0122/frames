@@ -16,6 +16,7 @@ package enum ExportError: Error, Equatable, CustomStringConvertible, Sendable {
     case emptyRange(from: Double, to: Double)
     case nonPositiveStep(Double)
     case nonPositiveColumns(Int)
+    case nonPositiveMaximumSide(Int)
     case outputExtension(path: String)
     case unwritableDirectory(path: String)
     case unwritableStream(reason: String)
@@ -54,6 +55,9 @@ package enum ExportError: Error, Equatable, CustomStringConvertible, Sendable {
 
         case let .nonPositiveColumns(columns):
             "--cols \(columns): a sheet has at least one column"
+
+        case let .nonPositiveMaximumSide(side):
+            "--max takes a positive number of pixels, not \(side)"
 
         case let .outputExtension(path):
             "\(quoted(path)): frames are drawn to a .png file"

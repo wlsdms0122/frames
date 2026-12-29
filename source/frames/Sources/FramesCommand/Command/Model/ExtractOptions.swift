@@ -57,11 +57,7 @@ struct ExtractOptions: CommandOptions, Equatable {
         self.output = try arguments.requiredPositional(at: 1) == "-" ? .stream : .directory(
             try arguments.requiredPositionalPath(at: 1)
         )
-        self.range = FrameSelection(
-            from: try arguments.time(of: "--from"),
-            to: try arguments.time(of: "--to"),
-            step: try Self.step(of: arguments)
-        )
+        self.range = try arguments.frameSelection()
         self.colorSpace = try arguments.choice(of: "--color-space")
         self.isMachineOutput = arguments.isSet("--json")
         guard output != .stream || !isMachineOutput else {
@@ -71,19 +67,4 @@ struct ExtractOptions: CommandOptions, Equatable {
 
     // MARK: - Public
     // MARK: - Private
-    // A number of seconds, or the word `frame`.
-    private static func step(of arguments: ScannedArguments) throws -> FrameStep? {
-        guard let value = arguments.value(of: "--step") else { return nil }
-        guard value != "frame" else { return .frame }
-        guard let seconds = Double(value), seconds.isFinite else {
-            throw CommandError.invalidValue(
-                command: arguments.command,
-                option: "--step",
-                value: value,
-                expected: "a number of seconds or frame"
-            )
-        }
-
-        return .seconds(seconds)
-    }
 }
