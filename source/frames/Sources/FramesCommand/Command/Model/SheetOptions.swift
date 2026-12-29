@@ -23,6 +23,12 @@ struct SheetOptions: CommandOptions, Equatable {
             help: "The number of columns, or one per frame when there are fewer frames. Default: \(defaultColumns)."
         ),
         OptionRule(
+            "--crop",
+            value: "<x,y,w,h>",
+            help: "The region of every frame shown, as a clip's crop, in the pixels of the medium or of the document's "
+                + "sequence. Default: the whole frame."
+        ),
+        OptionRule(
             "--max",
             value: "<px>",
             help: "The most pixels a frame's longer side has on the sheet. A smaller frame is not enlarged. "
@@ -35,6 +41,7 @@ struct SheetOptions: CommandOptions, Equatable {
     let fps: Double?
     let output: String
     let range: FrameSelection
+    let crop: Rectangle?
     let maximumSide: Int
     let columns: Int
 
@@ -44,6 +51,7 @@ struct SheetOptions: CommandOptions, Equatable {
         self.fps = try arguments.positiveNumber(of: "--fps")
         self.output = try arguments.requiredPath(of: "-o")
         self.range = try arguments.frameSelection()
+        self.crop = try arguments.rectangle(of: "--crop")
         self.maximumSide = try arguments.integer(of: "--max") ?? FrameExporter.defaultCellSide
         self.columns = try arguments.integer(of: "--cols") ?? Self.defaultColumns
     }

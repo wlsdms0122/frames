@@ -202,6 +202,42 @@ struct FrameExporterTests {
         #expect(sheet.width == 14 + 3 * (80 + 14))
     }
 
+    @Test("a sheet with --crop shows the region of every frame at its own size, and one that holds no picture stops")
+    func drawsCroppedSheet() throws {
+        // Given
+        let media = try TemporaryDirectory()
+        let output = try TemporaryDirectory()
+        let document = try sequence(in: media)
+        let face = try labelFace()
+        let sut = exporter()
+
+        // When
+        try sut.sheet(
+            .document(document),
+            range: FrameSelection(from: nil, to: nil, step: .seconds(0.5)),
+            crop: Rectangle(x: 40, y: 20, width: 60, height: 40),
+            columns: 6,
+            labelFace: face,
+            to: output.file("sheet.png")
+        )
+        let error = #expect(throws: ExportError.self) {
+            try sut.sheet(
+                .document(document),
+                range: .whole,
+                crop: Rectangle(x: 160, y: 0, width: 10, height: 10),
+                columns: 6,
+                labelFace: face,
+                to: output.file("empty.png")
+            )
+        }
+
+        // Then
+        let sheet = try picture(at: output.file("sheet.png"))
+        #expect(sheet.width == 14 + 60 + 14 + 60 + 14)
+        #expect(sheet.isPixel(x: 44, y: 49, orange, tolerance: 1.0 / 255))
+        #expect(error == .emptyCrop(Rectangle(x: 160, y: 0, width: 10, height: 10), size: document.format.size))
+    }
+
     @Test("a sheet cell of a frame with motion blur is the frame as the renderer draws it, the mean of its samples")
     func drawsMotionBlurSheet() throws {
         // Given

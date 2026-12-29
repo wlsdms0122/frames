@@ -170,6 +170,22 @@ struct ScannedArguments: Equatable, Sendable {
         return choice
     }
 
+    // `x,y,w,h`, its width and height above 0.
+    func rectangle(of option: String) throws -> Rectangle? {
+        guard let value = values[option] else { return nil }
+        let numbers = value.split(separator: ",", omittingEmptySubsequences: false).compactMap { number(String($0)) }
+        guard
+            numbers.count == 4,
+            value.filter({ $0 == "," }).count == 3,
+            numbers[2] > 0,
+            numbers[3] > 0
+        else {
+            throw invalidValue(of: option, value, expected: "x,y,w,h with a width and a height above 0")
+        }
+
+        return Rectangle(x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3])
+    }
+
     // The frames `--from`, `--to` and `--step` give.
     func frameSelection() throws -> FrameSelection {
         FrameSelection(

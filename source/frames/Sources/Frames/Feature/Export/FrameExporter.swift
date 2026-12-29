@@ -92,6 +92,7 @@ package struct FrameExporter: Sendable {
         try draw(
             frames,
             in: sequence.format.output,
+            crop: nil,
             size: frames.size,
             columns: times.count,
             labelFace: labelFace,
@@ -104,6 +105,7 @@ package struct FrameExporter: Sendable {
     package func sheet(
         _ source: FrameSource,
         range: FrameSelection,
+        crop: Rectangle? = nil,
         maximumSide: Int = defaultCellSide,
         columns: Int,
         labelFace: FontFace,
@@ -114,14 +116,19 @@ package struct FrameExporter: Sendable {
         guard maximumSide > 0 else { throw ExportError.nonPositiveMaximumSide(maximumSide) }
 
         let frames = try frames(of: source, range: range)
-        let scale = min(Double(maximumSide) / max(frames.size.width, frames.size.height), 1)
+        let bounds = Rectangle(x: 0, y: 0, width: frames.size.width, height: frames.size.height)
+        if let crop, crop.intersection(bounds) == nil { throw ExportError.emptyCrop(crop, size: frames.size) }
+
+        let shown = crop ?? bounds
+        let scale = min(Double(maximumSide) / max(shown.width, shown.height), 1)
         let cell = Size(
-            width: max((frames.size.width * scale).rounded(), 1),
-            height: max((frames.size.height * scale).rounded(), 1)
+            width: max((shown.width * scale).rounded(), 1),
+            height: max((shown.height * scale).rounded(), 1)
         )
         try draw(
             frames,
             in: self.output(of: source),
+            crop: crop,
             size: cell,
             columns: columns,
             labelFace: labelFace,
@@ -218,6 +225,7 @@ package struct FrameExporter: Sendable {
     private func draw(
         _ frames: SampledFrames,
         in sequenceOutput: ColorConversion,
+        crop: Rectangle?,
         size: Size,
         columns: Int,
         labelFace: FontFace,
@@ -247,7 +255,7 @@ package struct FrameExporter: Sendable {
             let empty = DisplayList(size: frames.size, background: list.background, seed: list.seed, items: [])
             return ContactSheetCell(SampledFrame(time: frame.time, picture: .displayList(empty)))
         }
-        let layout = try composer.sheet(of: laidOut, size: size, columns: columns, face: labelFace)
+        let layout = try composer.sheet(of: laidOut, crop: crop, size: size, columns: columns, face: labelFace)
         try renderer.check(layout)
         let drawnBytes = drawn.count * Int(frames.size.width) * Int(frames.size.height) * 4
         budget.require(2 * (try renderer.pictureBytes(of: layout) + drawnBytes), for: .pictures)
@@ -274,6 +282,7 @@ package struct FrameExporter: Sendable {
         }
         let sheet = try composer.sheet(
             of: cells,
+            crop: crop,
             size: size,
             columns: columns,
             face: labelFace
