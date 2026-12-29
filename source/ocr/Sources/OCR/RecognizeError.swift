@@ -120,7 +120,7 @@ enum RecognizeError: Error, Equatable, CustomStringConvertible, Sendable {
             "frames \(command) --json printed no machine output this tool reads: \(reason)"
 
         case let .unreadableStream(reason):
-            "frames extract - wrote no picture stream this tool reads: \(reason)"
+            "frames extract -o - wrote no picture stream this tool reads: \(reason)"
 
         case let .pictureCount(file, asked, written):
             "frames extract wrote \(written) \(written == 1 ? "picture" : "pictures") of \(quoted(file)) for the "

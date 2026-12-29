@@ -38,7 +38,7 @@ frames [global options] ocr/recognize <image | pdf | video | image sequence> [--
 - `--color-space <name>` reads the medium in that colour space, over what the file says, as a media clip's `colorSpace` corrects it, and is passed to `extract --color-space`, which checks the name ([FRAMES-32](../../../../spec/FRAMES-32/SPEC.md)). Without it the file's tags apply. So a rectangle found lies where a clip with that `colorSpace` shows the line.
 - `--json` prints the machine output in place of the text ([Output](#output)).
 - A stop prints `ocr/recognize: <reason>` to standard error and exits with 1. Where a frames command fails, the reason is the command and what frames printed, as `ocr/recognize: frames extract: <what frames printed>`.
-- The pictures are read from the picture stream of one `extract -` through a pipe, each recognised as it is read, so none is written to disk and one is held at a time over a range however long. Where a frames command fails, its standard error is read whole, however long.
+- The pictures are read from the picture stream of one `extract -o -` through a pipe, each recognised as it is read, so none is written to disk and one is held at a time over a range however long. Where a frames command fails, its standard error is read whole, however long.
 
 ## Output
 

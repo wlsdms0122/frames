@@ -10,6 +10,12 @@ import Frames
 struct ExtractOptions: CommandOptions, Equatable {
     // MARK: - Property
     static let rules = [
+        OptionRule(
+            "-o",
+            value: "<outdir | ->",
+            help: "The directory the PNG files go in, made when it is missing, or - for a stream of PAM images on "
+                + "standard output, each with its frame's time and scale in its header."
+        ),
         OptionRule.fps,
         OptionRule.page,
         OptionRule.from,
@@ -33,11 +39,6 @@ struct ExtractOptions: CommandOptions, Equatable {
             "<video | image sequence | image | pdf | document.json>",
             help: "A medium with a picture, an image sequence named by its directory, or a document: a .json file, "
                 + "a pack template <pack>/<name>, or - for standard input."
-        ),
-        PositionalRule(
-            "<outdir | ->",
-            help: "The directory the PNG files go in, made when it is missing, or - for a stream of PAM images on "
-                + "standard output, each with its frame's time and scale in its header."
         )
     ]
 
@@ -54,9 +55,7 @@ struct ExtractOptions: CommandOptions, Equatable {
         self.source = try arguments.requiredReference(at: 0)
         self.fps = try arguments.positiveNumber(of: "--fps")
         self.page = try arguments.page(of: "--page")
-        self.output = try arguments.requiredPositional(at: 1) == "-" ? .stream : .directory(
-            try arguments.requiredPositionalPath(at: 1)
-        )
+        self.output = try arguments.requiredValue(of: "-o") == "-" ? .stream : .directory(try arguments.requiredPath(of: "-o"))
         self.range = try arguments.frameSelection()
         self.colorSpace = try arguments.choice(of: "--color-space")
         self.isMachineOutput = arguments.isSet("--json")

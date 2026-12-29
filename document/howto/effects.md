@@ -73,7 +73,7 @@ The example glitches the middle second of a three second recording, from media s
 Extract at the document's frame rate, so there is one file per output frame:
 
 ```sh
-frames extract /path/to/recording.mp4 /path/to/work/raw --from 1 --to 2 --step $(echo "scale=10; 1/30" | bc)
+frames extract /path/to/recording.mp4 -o /path/to/work/raw --from 1 --to 2 --step $(echo "scale=10; 1/30" | bc)
 ```
 
 `extract` takes frames at `from + k × step` for every time before `--to`, compared to the microsecond, and writes `0000.png`, `0001.png`, ... Write the step with enough digits: `--step 0.0333` falls behind by a little more each frame and gives 31 frames for one second, one of them twice. `0.0333333333` gives 30. On a recording with a variable frame rate this is also right: each file is the frame shown at that output frame's time, which is what frames would have drawn.

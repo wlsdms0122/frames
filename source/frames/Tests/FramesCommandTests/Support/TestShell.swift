@@ -51,7 +51,7 @@ final class TestShell {
         recorder.standardError
     }
 
-    // Where `extract -` writes its stream, the null device unless a test gives its own descriptor.
+    // Where `extract -o -` writes its stream, the null device unless a test gives its own descriptor.
     var streamDescriptor: Int32 {
         get { recorder.streamDescriptor }
         set { recorder.streamDescriptor = newValue }

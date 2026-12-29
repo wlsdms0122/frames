@@ -35,9 +35,9 @@ struct CommandArgumentTests {
             #"sheet: --crop "0,0,0,40" is not x,y,w,h with a width and a height above 0"#
         ),
         (["sheet", "/abs/clip.mov", "-o", "/abs/sheet.png", "--max", "1.5"], #"sheet: --max "1.5" is not a whole number"#),
-        (["extract", "/abs/clip.mov"], "extract: missing <outdir | ->"),
+        (["extract", "/abs/clip.mov"], "extract: missing -o <outdir | ->"),
         (
-            ["extract", "/abs/clip.mov", "-", "--json"],
+            ["extract", "/abs/clip.mov", "-o", "-", "--json"],
             "extract: --json names the files of a directory, and with - standard output holds the stream, whose pictures carry their own time and scale"
         ),
         (["probe", ""], #"probe: <media> "" is not a path"#),
@@ -48,12 +48,12 @@ struct CommandArgumentTests {
             ["probe", "/abs/frames", "--fps", "30", "--json"],
             "probe: --fps goes with --frames, since it gives only the times of an image sequence's frames, and probe reports what the files hold"
         ),
-        (["extract", "/abs/clip.mov", "/abs/frames", "--step", "frames"], #"extract: --step "frames" is not a number of seconds or frame"#),
+        (["extract", "/abs/clip.mov", "-o", "/abs/frames", "--step", "frames"], #"extract: --step "frames" is not a number of seconds or frame"#),
         (
-            ["extract", "/abs/clip.mov", "/abs/frames", "--color-space", "srgb-linear"],
+            ["extract", "/abs/clip.mov", "-o", "/abs/frames", "--color-space", "srgb-linear"],
             #"extract: --color-space "srgb-linear" is not one of srgb, display-p3, rec2020, rec709, rec2100-pq, rec2100-hlg. Did you mean "srgb"?"#
         ),
-        (["extract", "/abs/deck.pdf", "/abs/frames", "--page", "1.5"], #"extract: --page "1.5" is not a whole number from 1"#),
+        (["extract", "/abs/deck.pdf", "-o", "/abs/frames", "--page", "1.5"], #"extract: --page "1.5" is not a whole number from 1"#),
         (["evaluate", "/abs/doc.json"], "evaluate: missing --at <t>"),
         (["evaluate", "/abs/doc.json", "--at", "soon"], #"evaluate: --at "soon" is not a number of seconds"#),
         (["locate", "/abs/doc.json", "--at", "0"], "locate: missing --point <x,y>"),

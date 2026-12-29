@@ -90,7 +90,7 @@ struct FrameCommandTests {
         let directory = sut.directory.file("frames")
 
         // When
-        let code = sut.run(["extract", video, directory, "--step", "0.5"])
+        let code = sut.run(["extract", video, "-o", directory, "--step", "0.5"])
 
         // Then
         let files = ["0000.png", "0001.png"].map { (directory as NSString).appendingPathComponent($0) }
@@ -118,7 +118,7 @@ struct FrameCommandTests {
         let directory = sut.directory.file("frames")
 
         // When
-        let code = sut.run(["extract", video, directory, "--to", "2"])
+        let code = sut.run(["extract", video, "-o", directory, "--to", "2"])
 
         // Then
         #expect(code == 1)
@@ -133,7 +133,7 @@ struct FrameCommandTests {
         let directory = sut.directory.file("frames")
 
         // When
-        let code = sut.run(["extract", video, directory, "--step", "frame", "--json"])
+        let code = sut.run(["extract", video, "-o", directory, "--step", "frame", "--json"])
 
         // Then
         let files = ["0000.png", "0001.png"].map { (directory as NSString).appendingPathComponent($0) }
@@ -149,7 +149,7 @@ struct FrameCommandTests {
         }))
     }
 
-    @Test("extract - writes the frames to standard output as PAM images carrying their times and scale, and prints nothing else")
+    @Test("extract -o - writes the frames to standard output as PAM images carrying their times and scale, and prints nothing else")
     func streamsFrames() async throws {
         // Given
         let video = try await movie(named: "clip.mov")
@@ -159,7 +159,7 @@ struct FrameCommandTests {
         sut.streamDescriptor = handle.fileDescriptor
 
         // When
-        let code = sut.run(["extract", video, "-", "--step", "frame"])
+        let code = sut.run(["extract", video, "-o", "-", "--step", "frame"])
         try handle.close()
 
         // Then
@@ -170,7 +170,7 @@ struct FrameCommandTests {
         #expect(images.allSatisfy { $0.comment("scale") == "1" && $0.width == 64 && $0.height == 48 })
     }
 
-    @Test("a reader that closes the pipe after the first picture ends extract - with 0 and no message")
+    @Test("a reader that closes the pipe after the first picture ends extract -o - with 0 and no message")
     func endsStreamAtClosedPipe() async throws {
         // Given
         let video = try await movie(named: "clip.mov", size: Size(width: 1280, height: 720))
@@ -185,7 +185,7 @@ struct FrameCommandTests {
         sut.streamDescriptor = writing
 
         // When
-        let code = sut.run(["extract", video, "-", "--step", "frame"])
+        let code = sut.run(["extract", video, "-o", "-", "--step", "frame"])
         close(writing)
         let first = await reader.value
 
@@ -205,9 +205,9 @@ struct FrameCommandTests {
         let directory = sut.directory.file("frames")
 
         // When
-        let documentCode = sut.run(["extract", document, directory, "--page", "1"])
+        let documentCode = sut.run(["extract", document, "-o", directory, "--page", "1"])
         let documentError = sut.standardError
-        let sequenceCode = sut.run(["extract", frames, directory, "--fps", "10", "--page", "2"])
+        let sequenceCode = sut.run(["extract", frames, "-o", directory, "--fps", "10", "--page", "2"])
 
         // Then
         #expect(documentCode == 1 && sequenceCode == 1)

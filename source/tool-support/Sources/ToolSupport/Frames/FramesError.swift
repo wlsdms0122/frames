@@ -14,8 +14,8 @@ public enum FramesError: Error, Equatable, Sendable {
     case failed(command: String, reason: String)
     // The machine output of `command` is no JSON text.
     case unreadableOutput(command: String, reason: String)
-    // What `extract -` wrote is no picture stream of the form the stream has.
+    // What `extract -o -` wrote is no picture stream of the form the stream has.
     case malformedStream(reason: String)
-    // The standard output of `extract -` could not be read, for the reason the system gives.
+    // The standard output of `extract -o -` could not be read, for the reason the system gives.
     case unreadableStream(reason: String)
 }

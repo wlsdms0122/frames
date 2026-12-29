@@ -73,7 +73,7 @@ A clip's motion moves it with something in the motion's media ([FRAMES-12](../..
 
 **A worked example.** A shot shows a card that slides right, and a green box is to stay on the card from 0.4 seconds.
 
-1. Find the frame: the box starts at 0.4 seconds, so the frame the shot shows there is the one it is written on. `frames extract /path/to/shot.mp4 /path/to/out/frames --from 0.4 --to 0.44` writes that frame, the one frame from 0.4 seconds up to the next, as a PNG, in the shot's pixels.
+1. Find the frame: the box starts at 0.4 seconds, so the frame the shot shows there is the one it is written on. `frames extract /path/to/shot.mp4 -o /path/to/out/frames --from 0.4 --to 0.44` writes that frame, the one frame from 0.4 seconds up to the next, as a PNG, in the shot's pixels.
 2. Write the box over the card on that frame, in that frame's pixels: the card's top left corner is at 150, 194 and it is 132 by 92, so the box's `area` is `[150, 194, 132, 92]`.
 3. Name the box as the target: `"motion": { "tool": "tracking/follow", "target": "area" }`.
 

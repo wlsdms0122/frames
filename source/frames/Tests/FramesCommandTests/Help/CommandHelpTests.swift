@@ -74,8 +74,8 @@ struct CommandHelpTests {
             command: "extract",
             placeholders: ExtractOptions.positionals.map(\.placeholder),
             rules: ExtractOptions.rules,
-            positionals: ["/abs/in.mov", "/abs/out"],
-            values: [:],
+            positionals: ["/abs/in.mov"],
+            values: ["-o": "/abs/out"],
             flags: [],
             directory: WorkingDirectory("/work")
         )
@@ -95,8 +95,8 @@ struct CommandHelpTests {
             command: "extract",
             placeholders: ExtractOptions.positionals.map(\.placeholder),
             rules: ExtractOptions.rules,
-            positionals: ["/abs/in.mov", "/abs/out"],
-            values: ["--from": "0.5"],
+            positionals: ["/abs/in.mov"],
+            values: ["-o": "/abs/out", "--from": "0.5"],
             flags: [],
             directory: WorkingDirectory("/work")
         )).range

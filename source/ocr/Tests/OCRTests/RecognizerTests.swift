@@ -33,7 +33,7 @@ struct RecognizerTests {
 
         // Then
         #expect(arguments == [
-            "/abs/clip.mov", "-", "--from", "0.5", "--step", "1", "--color-space", "rec709"
+            "/abs/clip.mov", "-o", "-", "--from", "0.5", "--step", "1", "--color-space", "rec709"
         ])
     }
 

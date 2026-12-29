@@ -10,7 +10,7 @@ import Foundation
 
 // A picture as frames' picture stream holds it (FRAMES-32 The picture stream): a PAM image of 8-bit RGB with straight
 // alpha, its colour from a premultiplied picture's colour c and alpha a as c × 255 / a rounded to the nearest whole
-// number, halves up, and 0 where a is 0, under the header `extract -` writes, with the frame's time and a scale of 1.
+// number, halves up, and 0 where a is 0, under the header `extract -o -` writes, with the frame's time and a scale of 1.
 struct PAMImage {
     // MARK: - Property
     let width: Int
