@@ -618,7 +618,7 @@ struct EvaluationReporterTests {
         #expect(places.filter { $0 == "storyline[0].connected[0]" }.count == 1)
     }
 
-    @Test("the machine output is the evaluate object FRAMES-23 gives, its numbers rounded to a millionth")
+    @Test("the machine output is the evaluate object FRAMES-32 gives, its numbers rounded to a millionth")
     func writesMachineOutput() throws {
         // Given
         let turned = DisplayItem(
@@ -1098,7 +1098,7 @@ struct EvaluationReporterTests {
         #expect(zip(cornerPin.corners, atTime.corners).allSatisfy { abs($0.x - $1.x) < 1e-9 && abs($0.y - $1.y) < 1e-9 })
     }
 
-    @Test("an item's corner pins are written as FRAMES-23 gives them, each its dest and its corner pin as four points")
+    @Test("an item's corner pins are written as FRAMES-32 gives them, each its dest and its corner pin as four points")
     func writesCornerPins() throws {
         // Given
         let report = try sut.report(of: list([pinned(listWidth: 100)]), at: 0)
@@ -1172,7 +1172,7 @@ struct EvaluationReporterTests {
         #expect(report.items.allSatisfy { $0.characters == nil })
     }
 
-    @Test("a glyphs item's characters and a title's text are written as FRAMES-23 gives them, each range in whole scalars")
+    @Test("a glyphs item's characters and a title's text are written as FRAMES-32 gives them, each range in whole scalars")
     func writesTextMachineOutput() throws {
         // Given
         let document = try resolved(titled(#"""

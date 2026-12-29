@@ -28,7 +28,7 @@ import UniformTypeIdentifiers
 // on the CPU (FRAMES-21 Pictures). A frame those allow that Metal does not convert stops the read. The largest picture
 // it holds is 16384 pixels on a side. It times its reading of pictures and sound as `decode` and its conversion of them
 // as `workingConversion`, that of a frame read ahead apart as well, and tallies how it read each medium: a frame read
-// ahead is decoded where it is read, and read only when it is given (FRAMES-23 Runs). A page's draw is `decode` whole,
+// ahead is decoded where it is read, and read only when it is given (FRAMES-32 Runs). A page's draw is `decode` whole,
 // any colour conversion included, that of Core Graphics and that of a written `colorSpace` alike (FRAMES-21).
 package final class AVFoundationDecoder: MediaFactProvider, MediaDecoder, Sendable {
     // MARK: - Property

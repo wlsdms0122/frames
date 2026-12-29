@@ -94,7 +94,7 @@ package protocol MediaDecoder: Sendable {
     func frameRendered(showing frames: [MediaFrame])
 
     // What the decoder has read since it was made, how it read each medium's pictures and its time reading
-    // (FRAMES-23 Runs).
+    // (FRAMES-32 Runs).
     func readings() -> MediaReadings
 
     // The first sound track of `file` over media time [start, end) on the file's presentation timeline, at the file's

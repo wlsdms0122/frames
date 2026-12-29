@@ -425,7 +425,7 @@ def keyframe_target(request, keyframe, entry, lies, times):
 
 def media_pixels(times, lies, instant, where):
     """The map that carries points in output pixels at an instant into the pixels of the media a motion lies on: the
-    inverse of H(`rect` -> `quad`) of the clip whose media it is, as `timeline --at` reports its box (FRAMES-23)."""
+    inverse of H(`rect` -> `quad`) of the clip whose media it is, as `timeline --at` reports its box (FRAMES-32)."""
     place = lies["clip"]
     box = times.shown(place, instant)["box"]
     if box is None:

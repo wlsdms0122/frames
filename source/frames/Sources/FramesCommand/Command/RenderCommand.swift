@@ -12,7 +12,7 @@ import FramesAVFoundation
 // Renders a document through the roles the global options pick: the frame at `--at` to a PNG, every frame to a master
 // and, with `--deliver`, a delivery from the same frames, or every frame to a delivery alone. It writes its progress on
 // standard error, marks each stage of the run with a signpost, and with `--report` writes the run's report when its
-// last file is closed (FRAMES-23 Runs).
+// last file is closed (FRAMES-32 Runs).
 struct RenderCommand: Command {
     // MARK: - Property
     let name = "render"

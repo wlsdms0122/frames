@@ -8,7 +8,7 @@
 import Foundation
 import ToolSupport
 
-// Reads a medium through frames (FRAMES-23): its frame times and size from `probe --frames --json`, and its pictures
+// Reads a medium through frames (FRAMES-32): its frame times and size from `probe --frames --json`, and its pictures
 // from the picture stream of `extract - --step frame`, so a quad lies in the media pixels of the frame frames shows at
 // its time.
 struct FramesMediaReader: MediaReader {

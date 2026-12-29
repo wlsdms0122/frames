@@ -34,7 +34,7 @@ package protocol Encoder: Sendable {
         in output: ColorConversion
     ) -> AnalysisPixels
 
-    // How the image was written (FRAMES-23 Runs).
+    // How the image was written (FRAMES-32 Runs).
     @discardableResult
     func writeImage(
         _ bitmap: Bitmap,

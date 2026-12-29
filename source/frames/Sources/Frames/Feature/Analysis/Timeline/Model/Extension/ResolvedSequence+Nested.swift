@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// The sequence of the compound clip or template instance at a place, which `timeline --nested` reports (FRAMES-23). A
+// The sequence of the compound clip or template instance at a place, which `timeline --nested` reports (FRAMES-32). A
 // nested sequence's places continue the place of the clip that holds it, so a deeper place is looked for inside the
 // nested sequence whose place it continues.
 extension ResolvedSequence {

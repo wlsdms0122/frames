@@ -8,7 +8,7 @@
 import Darwin
 import Foundation
 
-// Reads the pictures of frames' picture stream (FRAMES-23 The picture stream), PAM images one after another with
+// Reads the pictures of frames' picture stream (FRAMES-32 The picture stream), PAM images one after another with
 // nothing between them, from a file descriptor, one picture at a time. A header is read line by line, since its
 // comment lines may stand on any line between `P7` and `ENDHDR`, and of its comments only `# time <t>` and
 // `# scale <s>` are read, which every picture of the stream carries. A picture whose layout is not the stream's, 8-bit

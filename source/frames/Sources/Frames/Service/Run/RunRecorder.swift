@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// Times a run of `render` on the render's own thread, from when it is made (FRAMES-23 Runs): each stage the render loop
+// Times a run of `render` on the render's own thread, from when it is made (FRAMES-32 Runs): each stage the render loop
 // runs itself, less the time the decoder held the render's thread inside it, which is the decoder's own `decode` and
 // `workingConversion` and its waiting on its reading ahead; the time spent in the encoder; and how far the run has
 // drawn, which it hands to `progress` for every frame drawn. `clock` gives the seconds of a monotonic clock from an

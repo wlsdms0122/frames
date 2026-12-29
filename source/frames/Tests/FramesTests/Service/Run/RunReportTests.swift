@@ -109,7 +109,7 @@ struct RunReportTests {
         #expect(sut.media.map(\.framesDecoded) == [3])
     }
 
-    @Test("the machine output is the render object FRAMES-23 gives, every field there and every stage in its order")
+    @Test("the machine output is the render object FRAMES-32 gives, every field there and every stage in its order")
     func writesMachineOutput() throws {
         // Given
         let clock = ManualClock()

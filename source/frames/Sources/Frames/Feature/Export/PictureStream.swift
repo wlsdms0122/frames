@@ -9,7 +9,7 @@ import Darwin
 import Foundation
 
 // Writes `extract`'s pictures to a file descriptor, standard output or a pipe, as a sequence of PAM images
-// (FRAMES-23 The picture stream): each its header of size, layout, the time of its frame and the run's scale, then its
+// (FRAMES-32 The picture stream): each its header of size, layout, the time of its frame and the run's scale, then its
 // pixels, with nothing between two images. Made, it has the process ignore SIGPIPE, so a write to a pipe whose reader
 // has closed it fails with EPIPE, which ends the stream, and not by the signal, which would end the process.
 package struct PictureStream: Sendable {

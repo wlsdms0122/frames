@@ -6,7 +6,7 @@
 //
 
 // Marks the work of a stage where a profiler shows it: on macOS an `os_signpost` interval named by the stage
-// (FRAMES-23 Runs).
+// (FRAMES-32 Runs).
 package protocol StageMarker: Sendable {
     func interval<Result>(
         of stage: RunStage,

@@ -12,7 +12,7 @@ import Foundation
 // sequence's colour space and clipped to its peak. Everything that can refuse does before the first frame, in this
 // order: the output paths and the time, every pinned file's hash, the decoder on every pinned media, the mixer on the
 // mix plan, the renderer on every frame's display list, and the encoder on each target. A run's recorder times each
-// stage the pipeline runs and the time it spends in the encoder, and is told of every frame drawn (FRAMES-23 Runs). The
+// stage the pipeline runs and the time it spends in the encoder, and is told of every frame drawn (FRAMES-32 Runs). The
 // run's budget is given the floors of the frames in flight and of the mixed sound once the roles have checked
 // everything, the renderer's check of each list having given it the floor of the media pictures it keeps, and a limit
 // under the run's floor is refused there, in `check` (FRAMES-30 The budget). It counts the

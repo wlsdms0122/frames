@@ -9,7 +9,7 @@ import Frames
 import os
 
 // Marks each stage's work as an `os_signpost` interval named by the stage, in the subsystem `frames` and the category
-// `stages`, so Instruments shows a run's stages by name (FRAMES-23 Runs).
+// `stages`, so Instruments shows a run's stages by name (FRAMES-32 Runs).
 package struct StageSignposter: StageMarker {
     // MARK: - Property
     private static let signposter = OSSignposter(subsystem: "frames", category: "stages")

@@ -5,7 +5,7 @@
 //  Created by JSilver on 11/25/26.
 //
 
-// The frame a picture of a media file draws, as `evaluate` and `locate` give it (FRAMES-23): the pinned file it is
+// The frame a picture of a media file draws, as `evaluate` and `locate` give it (FRAMES-32): the pinned file it is
 // read from, an image sequence's frame file for one, the frame's pinned media time, 0 for an image and a page, which
 // have one picture, the number of the page of a PDF it shows, nil for every other medium, and the frame after it with
 // its weight where the picture is the mixed picture of the two, nil where it draws one frame (FRAMES-31).

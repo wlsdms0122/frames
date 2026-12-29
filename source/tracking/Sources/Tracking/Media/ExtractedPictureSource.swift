@@ -8,7 +8,7 @@
 import ToolSupport
 
 // The analysis pictures of a medium's frames, read from the picture stream frames' `extract - --step frame` writes
-// (FRAMES-23 The picture stream), so no picture is written to disk. A walk forwards is one stream from its first
+// (FRAMES-32 The picture stream), so no picture is written to disk. A walk forwards is one stream from its first
 // frame to its last, read a few pictures ahead of the tracker and closed where the tracker stops. The stream runs
 // forward only, so a walk backwards reads ranges, each a stream of its own read whole and given in reverse.
 struct ExtractedPictureSource: PictureSource, Sendable {

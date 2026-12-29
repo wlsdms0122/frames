@@ -154,7 +154,7 @@ How it is written, so the same plan gives the same bytes:
 
 ## Interactions
 
-Its version is [FRAMES-18](../FRAMES-18/SPEC.md). Evaluation reads it ([FRAMES-20](../FRAMES-20/SPEC.md)). Every document-taking command takes it ([FRAMES-23](../FRAMES-23/SPEC.md)). The values it fixes come from [FRAMES-2](../FRAMES-2/SPEC.md) (areas and points), [FRAMES-6](../FRAMES-6/SPEC.md) (content fit), [FRAMES-8](../FRAMES-8/SPEC.md) (time and `timeRemap`), [FRAMES-10](../FRAMES-10/SPEC.md) (parents), [FRAMES-11](../FRAMES-11/SPEC.md) (shapes, runs, masks and track mattes), [FRAMES-12](../FRAMES-12/SPEC.md) (motions), [FRAMES-14](../FRAMES-14/SPEC.md) (preset arguments) and [FRAMES-26](../FRAMES-26/SPEC.md) (colours and colour spaces).
+Its version is [FRAMES-18](../FRAMES-18/SPEC.md). Evaluation reads it ([FRAMES-20](../FRAMES-20/SPEC.md)). Every document-taking command takes it ([FRAMES-32](../FRAMES-32/SPEC.md)). The values it fixes come from [FRAMES-2](../FRAMES-2/SPEC.md) (areas and points), [FRAMES-6](../FRAMES-6/SPEC.md) (content fit), [FRAMES-8](../FRAMES-8/SPEC.md) (time and `timeRemap`), [FRAMES-10](../FRAMES-10/SPEC.md) (parents), [FRAMES-11](../FRAMES-11/SPEC.md) (shapes, runs, masks and track mattes), [FRAMES-12](../FRAMES-12/SPEC.md) (motions), [FRAMES-14](../FRAMES-14/SPEC.md) (preset arguments) and [FRAMES-26](../FRAMES-26/SPEC.md) (colours and colour spaces).
 
 ## Alternatives considered
 
@@ -172,7 +172,7 @@ A cluster's cursive scripts written as a list of codes: a list inside a cluster 
 
 A cluster's `advance` left out, read as the distance from its pen start to the next one's less its run's `staticTracking`: the line's last character, and a space that hangs past its end, have no next pen start to read it from. Written beside the pens and the static tracking, the advance is a fact the reader checks against them.
 
-A run's static tracking left unwritten, the distance between two pens split only by the `advance`: a document whose shaper folded the tracking into its advances would read as valid, and its characters' boxes would hold the tracking ([FRAMES-23](../FRAMES-23/SPEC.md#text-placement)).
+A run's static tracking left unwritten, the distance between two pens split only by the `advance`: a document whose shaper folded the tracking into its advances would read as valid, and its characters' boxes would hold the tracking ([FRAMES-32](../FRAMES-32/SPEC.md#text-placement)).
 
 A glyph run's turn and narrowing written as one matrix of its glyphs' space: a matrix holds any turn, skew and scale, where a run's glyphs are turned by one of two values and narrowed along one axis, so a document would hold forms resolve never writes. `sideways` and `horizontalScale` write the two facts resolve decides.
 
