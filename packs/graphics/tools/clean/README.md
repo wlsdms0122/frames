@@ -12,7 +12,7 @@ It is one Node script in the tool's directory of the pack `graphics`, `packs/gra
 
 | Option | Meaning |
 | --- | --- |
-| `--cache <dir>` | the cache, an absolute path, the one `graphics/render` is given. Default `~/Library/Caches/frames-graphics` |
+| `--cache <dir>` | the cache, the one `graphics/render` is given. Default `~/Library/Caches/frames-graphics` |
 | `--unused <days>` | removes the sequences not used for this many days, a number above 0, such as `7` or `0.5`. Default 30 |
 | `--all` | removes every sequence. Not given with `--unused` |
 | `--dry-run` | removes nothing, and prints what it would remove |

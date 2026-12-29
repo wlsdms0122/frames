@@ -117,7 +117,7 @@ describe("clean", () => {
     [["--unused", "a week"], '--unused: expected a number above 0, found "a week"'],
     [["--unused"], "--unused needs a value"],
     [["--unused", "3", "--all"], "--unused and --all are not given together"],
-    [["--cache", "cache"], '--cache "cache" is not an absolute path, and paths are absolute'],
+    [["--cache", ""], '--cache "" is not a path'],
     [["--keep"], "unknown option --keep"],
     [["/path/to/cache"], 'no argument is taken, and "/path/to/cache" is one'],
   ]) {

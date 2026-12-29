@@ -16,7 +16,7 @@ It is one Python 3 script that uses the standard library alone, in the tool's di
 frames text/counter /path/to/edit.json | frames render - -o /path/to/out/edit.mp4
 ```
 
-The document is an absolute path, or `-` for standard input. The tool runs no frames command and reads no media. What it cannot fill stops with `text/counter: <place>: <reason>` on standard error and exit code 1, and nothing is printed. The tool checks the request and leaves the title's own keys to frames, which checks the filled document: a message from frames at `<place>.clips[k]`, the place of a request followed by `clips[k]`, is about the title of its k-th number, which the tool writes from the request's `title`, so the fix goes in `title`.
+The document is a path, absolute or relative to the directory the tool runs in, or `-` for standard input. The tool runs no frames command and reads no media. What it cannot fill stops with `text/counter: <place>: <reason>` on standard error and exit code 1, and nothing is printed. The tool checks the request and leaves the title's own keys to frames, which checks the filled document: a message from frames at `<place>.clips[k]`, the place of a request followed by `clips[k]`, is about the title of its k-th number, which the tool writes from the request's `title`, so the fix goes in `title`.
 
 ## The request
 

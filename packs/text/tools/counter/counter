@@ -41,7 +41,7 @@ counts:
 The compound clip lasts duration + hold seconds, and its frame is transparent. A request for any other tool is left
 as written.
 
-  <document.json | ->  The document, as an absolute path, or - for standard input.
+  <document.json | ->  The document, or - for standard input.
   --help               Prints this help."""
 
 
@@ -280,9 +280,9 @@ def parse(arguments):
             raise Stop(f"one document is taken, and {argument} is a second")
         document = argument
     if document is None:
-        raise Stop("a document is needed, as an absolute path or -")
-    if document != "-" and not document.startswith("/"):
-        raise Stop(f"<document.json> {quoted(document)} is not an absolute path, and paths are absolute")
+        raise Stop("a document is needed, as a path or -")
+    if not document:
+        raise Stop('<document.json> "" is not a path')
     return document
 
 

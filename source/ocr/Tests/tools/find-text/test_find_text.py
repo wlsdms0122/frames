@@ -623,14 +623,13 @@ class Reading(unittest.TestCase):
         # Then it is kept
         self.assertEqual(report, "/a/b.report.JSON")
 
-        # And a relative path, another extension and the document's own path each stop before the document is read
+        # And another extension and the document's own path each stop before the document is read
         for path, message in (
-            ("b.report.json", '--report "b.report.json" is not an absolute path, and paths are absolute'),
             ("/a/b.txt", '--report "/a/b.txt": a report is written to a .json file'),
             ("/a/b.json", '--report "/a/b.json": the report would be written over the document')
         ):
             with self.assertRaises(tool.Stop) as raised:
-                tool.parse(["/nowhere/b.json" if path == "b.report.json" else "/a/b.json", "--report", path])
+                tool.parse(["/a/b.json", "--report", path])
             self.assertEqual(str(raised.exception), message)
 
     def test_without_frames(self):
