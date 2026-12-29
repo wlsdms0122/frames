@@ -104,7 +104,7 @@ struct CommandHelpTests {
 
         // Then
         #expect(range == .whole && fromOnly == .written(from: 0.5, to: nil, step: .seconds(1)))
-        #expect(ExtractRange.defaultStep == .seconds(1))
+        #expect(FrameSelection.defaultStep == .seconds(1))
         #expect(ExtractOptions.rules.contains { $0.name == "--step" && $0.help.hasSuffix("Default: 1.") })
         #expect(OptionRule.step.help.hasSuffix("Default: 1."))
         #expect(OptionRule.from.help.hasSuffix("Default: 0."))

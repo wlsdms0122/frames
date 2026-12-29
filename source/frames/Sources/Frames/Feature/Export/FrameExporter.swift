@@ -126,7 +126,7 @@ package struct FrameExporter: Sendable {
     // frame it shows, and the scale of the pictures' pixels per media pixel.
     package func extract(
         _ source: FrameSource,
-        range: ExtractRange,
+        range: FrameSelection,
         colorSpace: ColorSpace? = nil,
         to directory: String
     ) throws -> ExtractReport {
@@ -157,7 +157,7 @@ package struct FrameExporter: Sendable {
     // error, where the stream's reader has closed it, reading and drawing no frame after.
     package func extract(
         _ source: FrameSource,
-        range: ExtractRange,
+        range: FrameSelection,
         colorSpace: ColorSpace? = nil,
         to stream: PictureStream
     ) throws {
@@ -174,7 +174,7 @@ package struct FrameExporter: Sendable {
     // the run's memory limit is checked against its floor, with one frame being written (FRAMES-30 The budget).
     private func checkedFrames(
         of source: FrameSource,
-        range: ExtractRange,
+        range: FrameSelection,
         colorSpace: ColorSpace?
     ) throws -> (frames: SampledFrames, scale: Double) {
         let (sampled, scale) = try extractedFrames(of: source, range: range, colorSpace: colorSpace)
@@ -362,7 +362,7 @@ package struct FrameExporter: Sendable {
     // of their pixels per media pixel: a document's at sequence times, at the scale 1 of the sequence's pixels.
     private func extractedFrames(
         of source: FrameSource,
-        range: ExtractRange,
+        range: FrameSelection,
         colorSpace: ColorSpace?
     ) throws -> (frames: SampledFrames, scale: Double) {
         switch source {
@@ -409,7 +409,7 @@ package struct FrameExporter: Sendable {
     private func extractedFrames(
         ofMedium path: String,
         page: Int?,
-        range: ExtractRange,
+        range: FrameSelection,
         colorSpace: ColorSpace?
     ) throws -> (frames: SampledFrames, scale: Double) {
         let reading = PictureReading.analysis(colorSpace: colorSpace)
@@ -461,7 +461,7 @@ package struct FrameExporter: Sendable {
     private func extractedFrames(
         of file: MediaFile,
         size: Size,
-        range: ExtractRange,
+        range: FrameSelection,
         span: FrameSpan,
         colorSpace: ColorSpace?
     ) throws -> SampledFrames {
