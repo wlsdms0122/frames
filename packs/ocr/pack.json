@@ -1,5 +1,5 @@
 {
-  "engine": "^0.1",
+  "engine": "^0.3",
   "name": "OCR",
   "version": "0.1.0",
   "description": "Text on screen: recognize reads the lines of text in a picture of a medium with Vision, and find-text fills requests for a place named by its text"
